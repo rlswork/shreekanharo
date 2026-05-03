@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Droplets, Wrench, ShieldCheck, Camera, Video, Search,
   Award, Users, Clock, BadgeCheck, IndianRupee, Star,
-  ArrowRight, MessageCircle,
+  ArrowRight, MessageCircle, Flame, Pipette,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
@@ -54,7 +54,7 @@ const services = [
   { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
   { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses." },
   { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
-  { num: "06", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges." },
+  { num: "06", icon: Flame, title: "Geyser & Plumbing Service", desc: "Geyser installation, leakage repair, bathroom fittings & all plumbing work." },
 ];
 
 const why = [
