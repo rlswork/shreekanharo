@@ -8,6 +8,7 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/ro-water-purifier", label: "RO Purifiers" },
   { to: "/cctv-camera", label: "CCTV Cameras" },
+  { to: "/plumbing", label: "Plumbing" },
   { to: "/services", label: "Services" },
   { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact" },

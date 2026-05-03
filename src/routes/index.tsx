@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Droplets, Wrench, ShieldCheck, Camera, Video, Search,
   Award, Users, Clock, BadgeCheck, IndianRupee, Star,
-  ArrowRight, MessageCircle,
+  ArrowRight, MessageCircle, Flame, Pipette,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
@@ -54,7 +54,7 @@ const services = [
   { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
   { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses." },
   { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
-  { num: "06", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges." },
+  { num: "06", icon: Flame, title: "Geyser & Plumbing Service", desc: "Geyser installation, leakage repair, bathroom fittings & all plumbing work." },
 ];
 
 const why = [
@@ -77,7 +77,7 @@ const brands = [
 
 const reviews = [
   { name: "Ramesh K.", city: "Jodhpur", text: "Excellent service! My RO was fixed within 2 hours of calling. Highly recommend!" },
-  { name: "Sunita M.", city: "Jaipur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
+  { name: "Sunita M.", city: "Jodhpur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
   { name: "Anil P.", city: "Ajmer", text: "Best AMC service in the city. They always show up on time." },
 ];
 
@@ -118,7 +118,7 @@ function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent blur-2xl rounded-3xl" />
             <img
               src={heroImg}
-              alt="RO water purifier and CCTV security camera by AquaShield Solutions"
+              alt="RO water purifier and CCTV security camera by Shree Kanha RO Sale and Service"
               width={1280}
               height={960}
               className="relative rounded-3xl border border-border shadow-[var(--shadow-glow)] w-full h-auto"
@@ -165,30 +165,43 @@ function HomePage() {
       </section>
 
       {/* PRODUCT CATEGORIES */}
-      <section className="container mx-auto px-4 py-12 grid md:grid-cols-2 gap-6">
-        <Link to="/ro-water-purifier" className="group relative overflow-hidden rounded-3xl p-8 md:p-10 min-h-[320px] flex flex-col justify-end" style={{ background: "var(--gradient-water)" }}>
+      <section className="container mx-auto px-4 py-12 grid md:grid-cols-3 gap-6">
+        <Link to="/ro-water-purifier" className="group relative overflow-hidden rounded-3xl p-8 min-h-[320px] flex flex-col justify-end" style={{ background: "var(--gradient-water)" }}>
           <div className="absolute inset-0 grid-bg opacity-30" />
-          <Droplets className="absolute top-6 right-6 w-32 h-32 text-primary/20 group-hover:scale-110 transition-transform" />
+          <Droplets className="absolute top-6 right-6 w-28 h-28 text-primary/20 group-hover:scale-110 transition-transform" />
           <div className="relative">
-            <h3 className="text-3xl font-bold">RO Water Purifiers</h3>
-            <p className="mt-3 text-muted-foreground max-w-md">
-              Wall-mounted, under-sink, and countertop RO purifiers from Kent, Aquaguard, HUL Pureit, Livpure and more.
+            <h3 className="text-2xl md:text-3xl font-bold">RO Water Purifiers</h3>
+            <p className="mt-3 text-muted-foreground">
+              Wall-mounted, under-sink and countertop RO purifiers from Kent, Aquaguard, HUL Pureit and more.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
               View RO Products <ArrowRight className="w-4 h-4" />
             </div>
           </div>
         </Link>
-        <Link to="/cctv-camera" className="group relative overflow-hidden rounded-3xl p-8 md:p-10 min-h-[320px] flex flex-col justify-end border border-border" style={{ background: "var(--gradient-security)" }}>
+        <Link to="/cctv-camera" className="group relative overflow-hidden rounded-3xl p-8 min-h-[320px] flex flex-col justify-end border border-border" style={{ background: "var(--gradient-security)" }}>
           <div className="absolute inset-0 grid-bg opacity-30" />
-          <Camera className="absolute top-6 right-6 w-32 h-32 text-primary/20 group-hover:scale-110 transition-transform" />
+          <Camera className="absolute top-6 right-6 w-28 h-28 text-primary/20 group-hover:scale-110 transition-transform" />
           <div className="relative">
-            <h3 className="text-3xl font-bold">CCTV Security Cameras</h3>
-            <p className="mt-3 text-muted-foreground max-w-md">
-              Bullet, Dome, PTZ, and IP cameras with 2MP–8MP resolution from Hikvision, Dahua, CP Plus, and Honeywell.
+            <h3 className="text-2xl md:text-3xl font-bold">CCTV Security Cameras</h3>
+            <p className="mt-3 text-muted-foreground">
+              Bullet, Dome, PTZ and IP cameras (2MP–8MP) from Hikvision, Dahua, CP Plus and Honeywell.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
               View CCTV Products <ArrowRight className="w-4 h-4" />
+            </div>
+          </div>
+        </Link>
+        <Link to="/plumbing" className="group relative overflow-hidden rounded-3xl p-8 min-h-[320px] flex flex-col justify-end border border-border" style={{ background: "var(--gradient-hero)" }}>
+          <div className="absolute inset-0 grid-bg opacity-30" />
+          <Pipette className="absolute top-6 right-6 w-28 h-28 text-primary/20 group-hover:scale-110 transition-transform" />
+          <div className="relative">
+            <h3 className="text-2xl md:text-3xl font-bold">Plumbing & Geyser</h3>
+            <p className="mt-3 text-muted-foreground">
+              Geyser installation & repair, leakage fixes, bathroom fittings, water tank cleaning and all plumbing work.
+            </p>
+            <div className="mt-5 inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
+              View Plumbing Services <ArrowRight className="w-4 h-4" />
             </div>
           </div>
         </Link>

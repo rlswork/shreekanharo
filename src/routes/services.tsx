@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Droplets, Wrench, ShieldCheck, Camera, Video, Search } from "lucide-react";
+import { Droplets, Wrench, ShieldCheck, Camera, Video, Search, Flame, PipetteIcon, Bath } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: `RO & CCTV Service, Repair & AMC Plans in ${SITE.city}` },
-      { name: "description", content: `Complete RO water purifier and CCTV camera services in ${SITE.city} — installation, repair, AMC, and free site survey. Same-day service.` },
-      { property: "og:title", content: `RO & CCTV Services in ${SITE.city}` },
-      { property: "og:description", content: "Installation, repair, AMC and free site survey." },
+      { title: `RO, CCTV & Plumbing Service, Repair & AMC Plans in ${SITE.city}` },
+      { name: "description", content: `Complete RO water purifier, CCTV camera and plumbing services in ${SITE.city} — installation, repair, AMC, geyser fitting and free site survey. Same-day service.` },
+      { property: "og:title", content: `RO, CCTV & Plumbing Services in ${SITE.city}` },
+      { property: "og:description", content: "Installation, repair, AMC, plumbing and free site survey." },
     ],
     links: [{ rel: "canonical", href: "/services" }],
   }),
@@ -22,7 +22,10 @@ const services = [
   { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
   { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses." },
   { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
-  { num: "06", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges." },
+  { num: "06", icon: Flame, title: "Geyser Installation & Repair", desc: "Safe installation, servicing and repair of all electric and gas geysers." },
+  { num: "07", icon: PipetteIcon, title: "Plumbing Repair", desc: "Tap, pipe leakage, drain blockage and water line repairs by expert plumbers." },
+  { num: "08", icon: Bath, title: "Bathroom Fittings & Tank Cleaning", desc: "Bathroom fittings, sink installation and water tank cleaning services." },
+  { num: "09", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges." },
 ];
 
 function ServicesPage() {

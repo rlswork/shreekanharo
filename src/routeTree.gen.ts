@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
+import { Route as PlumbingRouteImport } from './routes/plumbing'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CctvCameraRouteImport } from './routes/cctv-camera'
 import { Route as BookServiceRouteImport } from './routes/book-service'
@@ -25,6 +26,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const RoWaterPurifierRoute = RoWaterPurifierRouteImport.update({
   id: '/ro-water-purifier',
   path: '/ro-water-purifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlumbingRoute = PlumbingRouteImport.update({
+  id: '/plumbing',
+  path: '/plumbing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/book-service': typeof BookServiceRoute
   '/cctv-camera': typeof CctvCameraRoute
   '/contact': typeof ContactRoute
+  '/plumbing': typeof PlumbingRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/book-service': typeof BookServiceRoute
   '/cctv-camera': typeof CctvCameraRoute
   '/contact': typeof ContactRoute
+  '/plumbing': typeof PlumbingRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/book-service': typeof BookServiceRoute
   '/cctv-camera': typeof CctvCameraRoute
   '/contact': typeof ContactRoute
+  '/plumbing': typeof PlumbingRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/book-service'
     | '/cctv-camera'
     | '/contact'
+    | '/plumbing'
     | '/ro-water-purifier'
     | '/services'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/book-service'
     | '/cctv-camera'
     | '/contact'
+    | '/plumbing'
     | '/ro-water-purifier'
     | '/services'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/book-service'
     | '/cctv-camera'
     | '/contact'
+    | '/plumbing'
     | '/ro-water-purifier'
     | '/services'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   BookServiceRoute: typeof BookServiceRoute
   CctvCameraRoute: typeof CctvCameraRoute
   ContactRoute: typeof ContactRoute
+  PlumbingRoute: typeof PlumbingRoute
   RoWaterPurifierRoute: typeof RoWaterPurifierRoute
   ServicesRoute: typeof ServicesRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/ro-water-purifier'
       fullPath: '/ro-water-purifier'
       preLoaderRoute: typeof RoWaterPurifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plumbing': {
+      id: '/plumbing'
+      path: '/plumbing'
+      fullPath: '/plumbing'
+      preLoaderRoute: typeof PlumbingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookServiceRoute: BookServiceRoute,
   CctvCameraRoute: CctvCameraRoute,
   ContactRoute: ContactRoute,
+  PlumbingRoute: PlumbingRoute,
   RoWaterPurifierRoute: RoWaterPurifierRoute,
   ServicesRoute: ServicesRoute,
 }
