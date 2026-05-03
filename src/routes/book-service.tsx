@@ -39,6 +39,12 @@ const SERVICE_TYPES = [
   "CCTV Camera Repair",
   "DVR/NVR Setup",
   "CCTV AMC",
+  "Geyser Installation",
+  "Geyser Repair & Service",
+  "Plumbing Installation (Tap, Sink, Pipe)",
+  "Plumbing Repair (Leakage, Blockage)",
+  "Bathroom Fittings Installation",
+  "Water Tank Cleaning",
   "Free Site Survey",
 ] as const;
 
