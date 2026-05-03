@@ -108,9 +108,6 @@ function HomePage() {
               <Button asChild variant="hero" size="xl">
                 <Link to="/book-service">Book a Service Now <ArrowRight className="w-5 h-5" /></Link>
               </Button>
-              <Button asChild variant="heroOutline" size="xl">
-                <Link to="/ro-water-purifier">Explore Products</Link>
-              </Button>
             </div>
           </div>
 
