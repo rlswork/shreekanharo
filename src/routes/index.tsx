@@ -116,8 +116,10 @@ function HomePage() {
             <img
               src={heroImg}
               alt="RO water purifier and CCTV security camera by Shree Kanha RO Sale and Service"
-              width={1280}
-              height={960}
+              width={1200}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
               className="relative rounded-3xl border border-border shadow-[var(--shadow-glow)] w-full h-auto"
             />
           </div>
