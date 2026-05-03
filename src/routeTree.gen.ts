@@ -9,8 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CctvCameraRouteImport } from './routes/cctv-camera'
+import { Route as BookServiceRouteImport } from './routes/book-service'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoWaterPurifierRoute = RoWaterPurifierRouteImport.update({
+  id: '/ro-water-purifier',
+  path: '/ro-water-purifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CctvCameraRoute = CctvCameraRouteImport.update({
+  id: '/cctv-camera',
+  path: '/cctv-camera',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookServiceRoute = BookServiceRouteImport.update({
+  id: '/book-service',
+  path: '/book-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +55,116 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book-service': typeof BookServiceRoute
+  '/cctv-camera': typeof CctvCameraRoute
+  '/contact': typeof ContactRoute
+  '/ro-water-purifier': typeof RoWaterPurifierRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book-service': typeof BookServiceRoute
+  '/cctv-camera': typeof CctvCameraRoute
+  '/contact': typeof ContactRoute
+  '/ro-water-purifier': typeof RoWaterPurifierRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book-service': typeof BookServiceRoute
+  '/cctv-camera': typeof CctvCameraRoute
+  '/contact': typeof ContactRoute
+  '/ro-water-purifier': typeof RoWaterPurifierRoute
+  '/services': typeof ServicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/book-service'
+    | '/cctv-camera'
+    | '/contact'
+    | '/ro-water-purifier'
+    | '/services'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/book-service'
+    | '/cctv-camera'
+    | '/contact'
+    | '/ro-water-purifier'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/book-service'
+    | '/cctv-camera'
+    | '/contact'
+    | '/ro-water-purifier'
+    | '/services'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BookServiceRoute: typeof BookServiceRoute
+  CctvCameraRoute: typeof CctvCameraRoute
+  ContactRoute: typeof ContactRoute
+  RoWaterPurifierRoute: typeof RoWaterPurifierRoute
+  ServicesRoute: typeof ServicesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro-water-purifier': {
+      id: '/ro-water-purifier'
+      path: '/ro-water-purifier'
+      fullPath: '/ro-water-purifier'
+      preLoaderRoute: typeof RoWaterPurifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cctv-camera': {
+      id: '/cctv-camera'
+      path: '/cctv-camera'
+      fullPath: '/cctv-camera'
+      preLoaderRoute: typeof CctvCameraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-service': {
+      id: '/book-service'
+      path: '/book-service'
+      fullPath: '/book-service'
+      preLoaderRoute: typeof BookServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +177,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BookServiceRoute: BookServiceRoute,
+  CctvCameraRoute: CctvCameraRoute,
+  ContactRoute: ContactRoute,
+  RoWaterPurifierRoute: RoWaterPurifierRoute,
+  ServicesRoute: ServicesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
