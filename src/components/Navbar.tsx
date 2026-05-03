@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Droplets } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
+import logo from "@/assets/logo.jpg";
 
 const links = [
   { to: "/", label: "Home" },
@@ -35,10 +36,12 @@ export function Navbar() {
     >
       <div className="container mx-auto flex items-center justify-between px-4 h-16 md:h-20">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center shadow-[var(--shadow-glow)] group-hover:scale-110 transition-transform">
-            <Droplets className="w-5 h-5 text-primary-foreground" />
-          </div>
-          <span className="font-bold text-lg tracking-tight">{SITE.name}</span>
+          <img
+            src={logo}
+            alt={`${SITE.name} logo`}
+            className="w-10 h-10 rounded-lg object-cover shadow-[var(--shadow-glow)] group-hover:scale-110 transition-transform"
+          />
+          <span className="font-bold text-base md:text-lg tracking-tight">{SITE.name}</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">

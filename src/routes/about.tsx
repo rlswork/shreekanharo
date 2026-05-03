@@ -7,9 +7,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: `About Us | Trusted RO & CCTV Experts in ${SITE.city}` },
-      { name: "description", content: `${SITE.name} — 10+ years of trusted RO water purifier and CCTV camera service in ${SITE.city}. 500+ happy customers.` },
+      { name: "description", content: `${SITE.name} — 7+ years of trusted RO water purifier and CCTV camera service in ${SITE.city}. 500+ happy customers.` },
       { property: "og:title", content: `About ${SITE.name}` },
-      { property: "og:description", content: "10+ years of trusted RO and CCTV expertise in your city." },
+      { property: "og:description", content: "7+ years of trusted RO and CCTV expertise in your city." },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/about")({
 
 const stats = [
   { icon: Users, value: "500+", label: "Happy Customers" },
-  { icon: Award, value: "10+", label: "Years Experience" },
+  { icon: Award, value: "7+", label: "Years Experience" },
   { icon: Clock, value: "24/7", label: "Support" },
   { icon: ShieldCheck, value: "100%", label: "Genuine Products" },
 ];

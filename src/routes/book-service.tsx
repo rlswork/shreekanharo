@@ -150,7 +150,7 @@ function BookServicePage() {
             </div>
             <div>
               <Label>City / Area *</Label>
-              <Input {...form.register("city")} placeholder="e.g. Jodhpur" className="mt-1.5" />
+              <Input {...form.register("city")} placeholder="e.g. Jaipur" className="mt-1.5" />
               {errors.city && <p className="text-xs text-destructive mt-1">{errors.city.message}</p>}
             </div>
           </div>
