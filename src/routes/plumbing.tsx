@@ -31,7 +31,7 @@ const plumbingServices = [
 
 const features = [
   "Certified, experienced plumbers",
-  "Same-day service across Jodhpur",
+  "Same-day service across Jaipur",
   "Transparent, upfront pricing",
   "Genuine spare parts with warranty",
   "Service warranty on labour",

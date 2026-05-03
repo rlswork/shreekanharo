@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
       { title: `RO Water Purifier & CCTV Camera Sales, Service & Installation | ${SITE.city}` },
       { name: "description", content: `Expert RO water purifier and CCTV camera sales, installation, and repair service in ${SITE.city}. Same-day service. Call now or book online!` },
       { property: "og:title", content: `${SITE.name} — RO & CCTV Service in ${SITE.city}` },
-      { property: "og:description", content: "Sales, installation and repair for RO purifiers and CCTV cameras. 10+ years of trust." },
+      { property: "og:description", content: "Sales, installation and repair for RO purifiers and CCTV cameras. 7+ years of trust." },
       { property: "og:image", content: heroImg },
       { name: "twitter:image", content: heroImg },
       { name: "keywords", content: `RO water purifier service in ${SITE.city}, CCTV camera installation in ${SITE.city}, RO repair near me, CCTV installation cost, best RO purifier service, RO AMC plan` },
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
 
 const stats = [
   { icon: Users, value: "500+", label: "Happy Customers" },
-  { icon: Award, value: "10+", label: "Years Experience" },
+  { icon: Award, value: "7+", label: "Years Experience" },
   { icon: Clock, value: "24/7", label: "Support Available" },
   { icon: ShieldCheck, value: "100%", label: "Genuine Products" },
 ];
@@ -76,8 +76,8 @@ const brands = [
 ];
 
 const reviews = [
-  { name: "Ramesh K.", city: "Jodhpur", text: "Excellent service! My RO was fixed within 2 hours of calling. Highly recommend!" },
-  { name: "Sunita M.", city: "Jodhpur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
+  { name: "Ramesh K.", city: "Jaipur", text: "Excellent service! My RO was fixed within 2 hours of calling. Highly recommend!" },
+  { name: "Sunita M.", city: "Jaipur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
   { name: "Anil P.", city: "Ajmer", text: "Best AMC service in the city. They always show up on time." },
 ];
 
@@ -94,7 +94,7 @@ function HomePage() {
           <div className="animate-fade-up">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-5">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              TRUSTED IN {SITE.city.toUpperCase()} FOR 10+ YEARS
+              TRUSTED IN {SITE.city.toUpperCase()} FOR 7+ YEARS
             </div>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]">
               Pure Water.<br />
@@ -102,7 +102,7 @@ function HomePage() {
               <span className="text-gradient">Trusted Service.</span>
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-              Expert RO Water Purifier & CCTV Camera Sales, Installation & Repair — Serving {SITE.city} with 10+ Years of Trust.
+              Expert RO Water Purifier & CCTV Camera Sales, Installation & Repair — Serving {SITE.city} with 7+ Years of Trust.
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <Button asChild variant="hero" size="xl">

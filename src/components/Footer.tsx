@@ -15,7 +15,7 @@ export function Footer() {
           </Link>
           <p className="text-sm text-muted-foreground">{SITE.tagline}</p>
           <p className="text-sm text-muted-foreground mt-2">
-            Trusted RO & CCTV experts serving {SITE.city} for 10+ years.
+            Trusted RO & CCTV experts serving {SITE.city} for 7+ years.
           </p>
         </div>
 
