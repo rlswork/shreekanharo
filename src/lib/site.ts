@@ -8,6 +8,8 @@ export const SITE = {
   hours: "All 7 Days 7AM–10PM",
   // Owner WhatsApp number (country code + number, no +)
   whatsapp: "918441883845",
+  instagram: "sk_ro_sale__service",
+  instagramUrl: "https://instagram.com/sk_ro_sale__service",
 };
 
 export const buildWhatsAppLink = (message: string) =>

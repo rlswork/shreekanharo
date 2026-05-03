@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Instagram } from "lucide-react";
 import { SITE } from "@/lib/site";
 import logo from "@/assets/logo.jpg";
 
@@ -16,6 +16,18 @@ export function Footer() {
           <p className="text-sm text-muted-foreground mt-2">
             Trusted RO & CCTV experts serving {SITE.city} for 7+ years.
           </p>
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on Instagram"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
+          >
+            <span className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#feda75] via-[#fa7e1e] via-40% to-[#d62976] flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
+              <Instagram className="w-5 h-5" />
+            </span>
+            <span>@{SITE.instagram}</span>
+          </a>
         </div>
 
         <div>

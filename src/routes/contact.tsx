@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle, Instagram } from "lucide-react";
 import { SITE, buildWhatsAppLink } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
@@ -23,6 +23,7 @@ function ContactPage() {
     { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: MapPin, label: "Address", value: SITE.address },
     { icon: Clock, label: "Hours", value: SITE.hours },
+    { icon: Instagram, label: "Instagram", value: `@${SITE.instagram}`, href: SITE.instagramUrl },
   ];
   return (
     <div className="pt-24">
