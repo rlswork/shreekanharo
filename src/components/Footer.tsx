@@ -25,6 +25,7 @@ export function Footer() {
             <li><Link to="/" className="hover:text-primary">Home</Link></li>
             <li><Link to="/ro-water-purifier" className="hover:text-primary">RO Purifiers</Link></li>
             <li><Link to="/cctv-camera" className="hover:text-primary">CCTV Cameras</Link></li>
+            <li><Link to="/plumbing" className="hover:text-primary">Plumbing</Link></li>
             <li><Link to="/services" className="hover:text-primary">Services</Link></li>
             <li><Link to="/about" className="hover:text-primary">About</Link></li>
             <li><Link to="/contact" className="hover:text-primary">Contact</Link></li>
@@ -39,6 +40,8 @@ export function Footer() {
             <li>RO Repair & Service</li>
             <li>CCTV Installation</li>
             <li>CCTV Repair</li>
+            <li>Geyser Installation & Repair</li>
+            <li>Plumbing & Bathroom Fittings</li>
             <li>Annual Maintenance (AMC)</li>
             <li>Free Site Survey</li>
           </ul>
