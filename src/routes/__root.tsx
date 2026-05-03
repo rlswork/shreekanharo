@@ -50,7 +50,7 @@ export const Route = createRootRoute({
       { name: "twitter:description", content: "Affordable RO water purifier and CCTV camera installation, repair & service in Jaipur. 7+ years experience. Book service online or contact us now." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/fb8237d4-39b0-4033-a2e2-2990dd82d8eb" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/fb8237d4-39b0-4033-a2e2-2990dd82d8eb" },
-      { name: "google-site-verification", content: "google39a429457e087586.html" },
+      { name: "google-site-verification", content: "bEYM7_S8z-RuBZ-JzOOUWauXLSj7EtJIAxzvtDDDnIs" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
