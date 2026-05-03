@@ -1,0 +1,67 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { Droplets, Wrench, ShieldCheck, Camera, Video, Search } from "lucide-react";
+import { SITE } from "@/lib/site";
+
+export const Route = createFileRoute("/services")({
+  head: () => ({
+    meta: [
+      { title: `RO & CCTV Service, Repair & AMC Plans in ${SITE.city}` },
+      { name: "description", content: `Complete RO water purifier and CCTV camera services in ${SITE.city} — installation, repair, AMC, and free site survey. Same-day service.` },
+      { property: "og:title", content: `RO & CCTV Services in ${SITE.city}` },
+      { property: "og:description", content: "Installation, repair, AMC and free site survey." },
+    ],
+    links: [{ rel: "canonical", href: "/services" }],
+  }),
+  component: ServicesPage,
+});
+
+const services = [
+  { num: "01", icon: Droplets, title: "RO Installation", desc: "Professional installation of all RO purifier brands at your home or office." },
+  { num: "02", icon: Wrench, title: "RO Repair & Service", desc: "Fast and reliable repair service for all makes and models of RO water purifiers." },
+  { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
+  { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses." },
+  { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
+  { num: "06", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges." },
+];
+
+function ServicesPage() {
+  return (
+    <div className="pt-24">
+      <section className="container mx-auto px-4 py-16 text-center">
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+          Our <span className="text-gradient">Services</span>
+        </h1>
+        <p className="mt-5 text-lg text-muted-foreground max-w-2xl mx-auto">
+          Complete solutions for water purification and security surveillance in {SITE.city}.
+        </p>
+      </section>
+
+      <section className="container mx-auto px-4 pb-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((s) => (
+            <article key={s.num} className="glass-card rounded-2xl p-7 hover:border-primary/60 transition-all hover:-translate-y-1 group">
+              <div className="flex items-start justify-between mb-5">
+                <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <s.icon className="w-6 h-6" />
+                </div>
+                <span className="text-3xl font-bold text-primary/30">{s.num}</span>
+              </div>
+              <h3 className="text-xl font-bold">{s.title}</h3>
+              <p className="text-muted-foreground mt-2">{s.desc}</p>
+              <Link to="/book-service" className="inline-block mt-4 text-primary text-sm font-semibold hover:underline">
+                Book Now →
+              </Link>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-16 text-center">
+          <Button asChild size="lg" variant="hero">
+            <Link to="/book-service">Book a Service Now</Link>
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+}
