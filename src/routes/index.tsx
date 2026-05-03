@@ -77,7 +77,7 @@ const brands = [
 
 const reviews = [
   { name: "Ramesh K.", city: "Jodhpur", text: "Excellent service! My RO was fixed within 2 hours of calling. Highly recommend!" },
-  { name: "Sunita M.", city: "Jaipur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
+  { name: "Sunita M.", city: "Jodhpur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
   { name: "Anil P.", city: "Ajmer", text: "Best AMC service in the city. They always show up on time." },
 ];
 
@@ -118,7 +118,7 @@ function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent blur-2xl rounded-3xl" />
             <img
               src={heroImg}
-              alt="RO water purifier and CCTV security camera by AquaShield Solutions"
+              alt="RO water purifier and CCTV security camera by Shree Kanha RO Sale and Service"
               width={1280}
               height={960}
               className="relative rounded-3xl border border-border shadow-[var(--shadow-glow)] w-full h-auto"
