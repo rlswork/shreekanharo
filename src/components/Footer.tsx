@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Droplets, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { SITE } from "@/lib/site";
+import logo from "@/assets/logo.jpg";
 
 export function Footer() {
   return (
@@ -8,9 +9,7 @@ export function Footer() {
       <div className="container mx-auto px-4 py-14 grid gap-10 md:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-2 mb-4">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center">
-              <Droplets className="w-5 h-5 text-primary-foreground" />
-            </div>
+            <img src={logo} alt={`${SITE.name} logo`} className="w-10 h-10 rounded-lg object-cover" />
             <span className="font-bold text-lg">{SITE.name}</span>
           </Link>
           <p className="text-sm text-muted-foreground">{SITE.tagline}</p>
