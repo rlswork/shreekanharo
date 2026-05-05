@@ -18,19 +18,19 @@ export const Route = createFileRoute("/cctv-camera")({
 });
 
 const products = [
-  { name: "Hikvision 2MP Dome Camera", spec: "Indoor · IR Night Vision · Plastic", price: "₹1,800 / piece" },
-  { name: "CP Plus 4MP Bullet Camera", spec: "Outdoor · IP66 · 30m IR", price: "₹2,500 / piece" },
-  { name: "Dahua 8MP 4K PTZ Camera", spec: "360° · Optical Zoom · Smart Tracking", price: "₹12,000 / piece" },
-  { name: "4-Channel DVR + 1TB HDD", spec: "Hybrid · H.265+ · Mobile View", price: "₹4,500" },
-  { name: "8-Channel NVR System", spec: "PoE · 4K Recording · Cloud", price: "₹7,500" },
-  { name: "Full CCTV Package (4 Cam + DVR)", spec: "Cameras + DVR + Cables + Install", price: "₹12,000" },
+  { name: "Hikvision 2MP Dome Camera", spec: "Indoor · IR Night Vision · Plastic" },
+  { name: "CP Plus 4MP Bullet Camera", spec: "Outdoor · IP66 · 30m IR" },
+  { name: "Dahua 8MP 4K PTZ Camera", spec: "360° · Optical Zoom · Smart Tracking" },
+  { name: "4-Channel DVR + 1TB HDD", spec: "Hybrid · H.265+ · Mobile View" },
+  { name: "8-Channel NVR System", spec: "PoE · 4K Recording · Cloud" },
+  { name: "Full CCTV Package (4 Cam + DVR)", spec: "Cameras + DVR + Cables + Install" },
 ];
 
 const services = [
-  { icon: Camera, name: "CCTV Installation", price: "₹500/cam onwards", desc: "Homes, shops, offices, warehouses." },
-  { icon: Video, name: "DVR/NVR Setup", price: "₹800 – ₹1,500", desc: "Configuration, mobile app & cloud setup." },
-  { icon: ShieldCheck, name: "AMC Plan", price: "₹2,500/year", desc: "Yearly maintenance for full system." },
-  { icon: Camera, name: "Free Site Survey", price: "FREE", desc: "On-site visit & quote — no charges." },
+  { icon: Camera, name: "CCTV Installation", desc: "Homes, shops, offices, warehouses." },
+  { icon: Video, name: "DVR/NVR Setup", desc: "Configuration, mobile app & cloud setup." },
+  { icon: ShieldCheck, name: "AMC Plan", desc: "Yearly maintenance for full system." },
+  { icon: Camera, name: "Free Site Survey", desc: "On-site visit & quote — no charges." },
 ];
 
 function CCTVPage() {
@@ -59,7 +59,7 @@ function CCTVPage() {
               </div>
               <h3 className="font-bold text-lg">{p.name}</h3>
               <p className="text-sm text-muted-foreground mt-1">{p.spec}</p>
-              <div className="inline-block mt-3 px-3 py-1 rounded-md bg-primary/10 text-primary text-sm font-semibold">{p.price}</div>
+              
               <div className="flex gap-2 mt-5">
                 <Button asChild size="sm" className="flex-1"><Link to="/book-service">Get a Quote</Link></Button>
                 <Button asChild size="sm" variant="whatsapp">
@@ -83,7 +83,7 @@ function CCTVPage() {
               </div>
               <h3 className="font-bold text-lg">{s.name}</h3>
               <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
-              <div className="text-primary font-semibold mt-3">{s.price}</div>
+              
               <Button asChild className="mt-4 w-full"><Link to="/book-service">Book Now</Link></Button>
             </div>
           ))}
