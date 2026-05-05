@@ -18,19 +18,19 @@ export const Route = createFileRoute("/ro-water-purifier")({
 });
 
 const products = [
-  { name: "Kent Grand Plus 8L RO", spec: "8 L/hr · Wall Mounted · Multi-stage", price: "₹14,500 – ₹16,000" },
-  { name: "Aquaguard Aura UV+UF", spec: "7 L · Countertop · UV+UF+MTDS", price: "₹12,000 – ₹14,000" },
-  { name: "Livpure Glo Pro+", spec: "7 L · Wall Mounted · 6-Stage RO+UV", price: "₹9,500 – ₹11,000" },
-  { name: "HUL Pureit Copper+", spec: "10 L · RO+UV+MF · Copper Charge", price: "₹15,500 – ₹17,500" },
-  { name: "AO Smith X2 UV", spec: "5 L · Wall Mount · 8-Stage Purification", price: "₹17,000 – ₹19,500" },
-  { name: "Havells Delite Alkaline", spec: "7 L · RO+UV · Mineralz Tech", price: "₹13,500 – ₹15,500" },
+  { name: "Kent Grand Plus 8L RO", spec: "8 L/hr · Wall Mounted · Multi-stage" },
+  { name: "Aquaguard Aura UV+UF", spec: "7 L · Countertop · UV+UF+MTDS" },
+  { name: "Livpure Glo Pro+", spec: "7 L · Wall Mounted · 6-Stage RO+UV" },
+  { name: "HUL Pureit Copper+", spec: "10 L · RO+UV+MF · Copper Charge" },
+  { name: "AO Smith X2 UV", spec: "5 L · Wall Mount · 8-Stage Purification" },
+  { name: "Havells Delite Alkaline", spec: "7 L · RO+UV · Mineralz Tech" },
 ];
 
 const services = [
-  { icon: Droplets, name: "RO Installation", price: "₹500 – ₹800", desc: "Professional setup at home or office." },
-  { icon: Wrench, name: "RO Repair", price: "₹400 onwards", desc: "All brands, all models — same-day service." },
-  { icon: Filter, name: "Filter Change", price: "₹600 – ₹2,500", desc: "Genuine candles, membranes & filters." },
-  { icon: ShieldCheck, name: "AMC Plan", price: "₹1,500/year", desc: "Annual maintenance with priority support." },
+  { icon: Droplets, name: "RO Installation", desc: "Professional setup at home or office." },
+  { icon: Wrench, name: "RO Repair", desc: "All brands, all models — same-day service." },
+  { icon: Filter, name: "Filter Change", desc: "Genuine candles, membranes & filters." },
+  { icon: ShieldCheck, name: "AMC Plan", desc: "Annual maintenance with priority support." },
 ];
 
 function ROPage() {
