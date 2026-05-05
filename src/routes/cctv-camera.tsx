@@ -59,7 +59,7 @@ function CCTVPage() {
               </div>
               <h3 className="font-bold text-lg">{p.name}</h3>
               <p className="text-sm text-muted-foreground mt-1">{p.spec}</p>
-              <div className="inline-block mt-3 px-3 py-1 rounded-md bg-primary/10 text-primary text-sm font-semibold">{p.price}</div>
+              
               <div className="flex gap-2 mt-5">
                 <Button asChild size="sm" className="flex-1"><Link to="/book-service">Get a Quote</Link></Button>
                 <Button asChild size="sm" variant="whatsapp">
