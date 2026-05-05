@@ -87,7 +87,7 @@ function ROPage() {
               </div>
               <h3 className="font-bold text-lg">{s.name}</h3>
               <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
-              <div className="text-primary font-semibold mt-3">{s.price}</div>
+              
               <Button asChild className="mt-4 w-full"><Link to="/book-service">Book Now</Link></Button>
             </div>
           ))}
