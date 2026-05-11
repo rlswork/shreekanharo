@@ -15,6 +15,9 @@ const URLS = [
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any,
+  serverPlaceholder: {
     handlers: {
       GET: async () => {
         const lastmod = new Date().toISOString().split("T")[0];
