@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
 import logo from "@/assets/logo.jpg";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/ro-water-purifier", label: "RO Purifiers" },
-  { to: "/cctv-camera", label: "CCTV Cameras" },
+  { to: "/ro-water-purifier", label: "RO" },
+  { to: "/cctv-camera", label: "CCTV" },
   { to: "/plumbing", label: "Plumbing" },
   { to: "/services", label: "Services" },
-  { to: "/about", label: "About Us" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -20,28 +19,28 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/70 backdrop-blur-xl border-b border-border shadow-lg"
-          : "bg-transparent"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        scrolled ? "glass-nav border-b border-white/5" : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between px-4 h-16 md:h-20">
+      <div className="max-w-6xl mx-auto flex items-center justify-between px-5 h-12 md:h-14">
         <Link to="/" className="flex items-center gap-2 group">
           <img
             src={logo}
             alt={`${SITE.name} logo`}
-            className="w-10 h-10 rounded-lg object-cover shadow-[var(--shadow-glow)] group-hover:scale-110 transition-transform"
+            className="w-7 h-7 rounded-md object-cover opacity-95"
           />
-          <span className="font-bold text-base md:text-lg tracking-tight">{SITE.name}</span>
+          <span className="font-semibold text-[13px] tracking-tight hidden sm:inline">
+            Shree Kanha
+          </span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
@@ -49,8 +48,8 @@ export function Navbar() {
             <Link
               key={l.to}
               to={l.to}
-              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md transition-colors"
-              activeProps={{ className: "px-4 py-2 text-sm font-medium text-primary rounded-md" }}
+              className="px-3 py-1.5 text-[12.5px] font-normal text-foreground/70 hover:text-foreground rounded-full transition-colors"
+              activeProps={{ className: "px-3 py-1.5 text-[12.5px] text-foreground rounded-full" }}
               activeOptions={{ exact: true }}
             >
               {l.label}
@@ -58,10 +57,13 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <Button asChild variant="hero">
-            <Link to="/book-service">Book a Service</Link>
-          </Button>
+        <div className="hidden lg:flex items-center gap-2">
+          <Link
+            to="/book-service"
+            className="text-[12.5px] font-medium text-primary hover:text-primary/80 px-3 py-1.5 transition-colors"
+          >
+            Book Service →
+          </Link>
         </div>
 
         <button
@@ -69,28 +71,30 @@ export function Navbar() {
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-border animate-fade-in">
-          <nav className="container mx-auto flex flex-col p-4 gap-1">
+        <div className="lg:hidden glass-nav border-t border-white/5 animate-fade-in">
+          <nav className="max-w-6xl mx-auto flex flex-col p-4 gap-1">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-md text-sm font-medium hover:bg-muted"
+                className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-white/5"
               >
                 {l.label}
               </Link>
             ))}
-            <Button asChild variant="hero" className="mt-2">
-              <Link to="/book-service" onClick={() => setOpen(false)}>
-                Book a Service
-              </Link>
-            </Button>
+            <Link
+              to="/book-service"
+              onClick={() => setOpen(false)}
+              className="mt-2 px-4 py-3 rounded-full bg-primary text-primary-foreground text-center text-sm font-medium"
+            >
+              Book a Service
+            </Link>
           </nav>
         </div>
       )}
