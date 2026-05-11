@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Droplets, Wrench, ShieldCheck, Camera, Video, Search,
+  Droplets, Wrench, ShieldCheck, Camera, Video,
   Award, Users, Clock, BadgeCheck, IndianRupee, Star,
-  ArrowRight, MessageCircle, Flame, Pipette,
+  ArrowRight, MessageCircle, Flame, Pipette, Plus, Minus,
 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { SITE } from "@/lib/site";
+import { SITE, buildWhatsAppLink } from "@/lib/site";
+import { useReveal } from "@/hooks/use-reveal";
 import heroImg from "@/assets/hero-split.jpg";
 
 export const Route = createFileRoute("/")({
@@ -44,30 +46,30 @@ export const Route = createFileRoute("/")({
 const stats = [
   { icon: Users, value: "500+", label: "Happy Customers" },
   { icon: Award, value: "7+", label: "Years Experience" },
-  { icon: Clock, value: "24/7", label: "Support Available" },
+  { icon: Clock, value: "24/7", label: "Support" },
   { icon: ShieldCheck, value: "100%", label: "Genuine Products" },
 ];
 
 const services = [
   { num: "01", icon: Droplets, title: "RO Installation", desc: "Professional installation of all RO purifier brands at your home or office." },
-  { num: "02", icon: Wrench, title: "RO Repair & Service", desc: "Fast and reliable repair service for all makes and models of RO water purifiers." },
+  { num: "02", icon: Wrench, title: "RO Repair & Service", desc: "Fast and reliable repair service for all makes and models." },
   { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
-  { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses." },
+  { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices and warehouses." },
   { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
-  { num: "06", icon: Flame, title: "Geyser & Plumbing Service", desc: "Geyser installation, leakage repair, bathroom fittings & all plumbing work." },
+  { num: "06", icon: Flame, title: "Geyser & Plumbing", desc: "Geyser installation, leakage repair, bathroom fittings and all plumbing work." },
 ];
 
 const why = [
   { icon: BadgeCheck, title: "Genuine Products", desc: "100% original products with manufacturer warranty." },
-  { icon: Clock, title: "Same-Day Service", desc: "Fast response — most service calls resolved the same day." },
+  { icon: Clock, title: "Same-Day Service", desc: "Most service calls resolved the same day." },
   { icon: Award, title: "Expert Technicians", desc: "Certified technicians with years of hands-on experience." },
-  { icon: IndianRupee, title: "Affordable Pricing", desc: "Transparent pricing with no hidden charges. Free estimates." },
+  { icon: IndianRupee, title: "Transparent Pricing", desc: "No hidden charges. Free estimates and site survey." },
 ];
 
 const steps = [
-  { n: "1", title: "Fill the Booking Form", desc: "Choose service type, date, location." },
-  { n: "2", title: "Get a Confirmation Call", desc: "Our team will call to confirm your slot." },
-  { n: "3", title: "Technician Visit", desc: "Expert visits & completes the job on time." },
+  { n: "1", title: "Book online", desc: "Pick a service, date and slot." },
+  { n: "2", title: "We confirm", desc: "Our team calls back to confirm your visit." },
+  { n: "3", title: "Job done", desc: "Expert visits and completes the work." },
 ];
 
 const brands = [
@@ -76,62 +78,105 @@ const brands = [
 ];
 
 const reviews = [
-  { name: "Ramesh K.", city: "Jaipur", text: "Excellent service! My RO was fixed within 2 hours of calling. Highly recommend!" },
+  { name: "Ramesh K.", city: "Jaipur", text: "Excellent service. My RO was fixed within 2 hours of calling. Highly recommend." },
   { name: "Sunita M.", city: "Jaipur", text: "Got CCTV installed for my shop. Very professional team and great pricing." },
   { name: "Anil P.", city: "Ajmer", text: "Best AMC service in the city. They always show up on time." },
 ];
 
+const faqs = [
+  { q: "Do you service all RO brands?", a: "Yes — Kent, Aquaguard, Livpure, HUL Pureit, AO Smith, Havells and more. Original spare parts only." },
+  { q: "What is the cost of CCTV installation?", a: "It depends on number of cameras, resolution and cabling. Free site survey — we share a transparent quote with no hidden fees." },
+  { q: "Do you offer same-day service?", a: "Yes. Most service calls in Jaipur are resolved the same day, subject to slot availability." },
+  { q: "Is there a warranty on installation?", a: "Yes — all installations come with a service warranty on labour, in addition to the manufacturer warranty on parts." },
+  { q: "How do I book a service?", a: "Use the online booking form or send us a WhatsApp. Our team confirms within minutes." },
+];
+
 function HomePage() {
+  useReveal();
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28" style={{ background: "var(--gradient-hero)" }}>
-        <div className="absolute inset-0 grid-bg opacity-30" />
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary/20 blur-3xl animate-float" />
-        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-primary-glow/15 blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+      {/* HERO — cinematic */}
+      <section className="relative overflow-hidden pt-24 md:pt-32 pb-16 md:pb-24 spotlight" style={{ background: "var(--gradient-hero)" }}>
+        <div className="absolute inset-0 grid-bg opacity-60" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-primary/10 blur-3xl animate-float" />
 
-        <div className="container mx-auto px-4 relative grid lg:grid-cols-2 gap-12 items-center">
-          <div className="animate-fade-up">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-5">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              TRUSTED IN {SITE.city.toUpperCase()} FOR 7+ YEARS
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]">
-              Pure Water.<br />
-              Safe Homes.<br />
-              <span className="text-gradient">Trusted Service.</span>
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-              Expert RO Water Purifier & CCTV Camera Sales, Installation & Repair — Serving {SITE.city} with 7+ Years of Trust.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <Button asChild variant="hero" size="xl">
-                <Link to="/book-service">Book a Service Now <ArrowRight className="w-5 h-5" /></Link>
-              </Button>
-            </div>
+        <div className="relative max-w-6xl mx-auto px-5 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-foreground/70 mb-6 animate-fade-in">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            Trusted in {SITE.city} for 7+ years
           </div>
 
-          <div className="relative animate-fade-in">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent blur-2xl rounded-3xl" />
+          <h1 className="hero-headline text-gradient animate-blur-in">
+            Pure Water.<br />Smart Security.<br />
+            <span className="text-gradient-blue">Premium Living.</span>
+          </h1>
+
+          <p className="mt-7 text-lg md:text-xl text-foreground/65 max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            Advanced RO purification and intelligent CCTV solutions designed for modern homes and businesses.
+          </p>
+
+          <div className="flex flex-wrap gap-3 justify-center mt-10 animate-fade-up" style={{ animationDelay: "0.35s" }}>
+            <Button asChild variant="hero" size="lg">
+              <Link to="/book-service">Book Service <ArrowRight className="w-4 h-4" /></Link>
+            </Button>
+            <Button asChild variant="heroOutline" size="lg">
+              <a href={buildWhatsAppLink("Hi! I need help with RO/CCTV service.")} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="w-4 h-4" /> WhatsApp Now
+              </a>
+            </Button>
+          </div>
+
+          {/* Hero visual */}
+          <div className="relative mt-16 md:mt-20 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+            <div className="absolute -inset-10 bg-gradient-to-tr from-primary/20 via-transparent to-primary-glow/10 blur-3xl" />
             <img
               src={heroImg}
-              alt="RO water purifier and CCTV security camera by Shree Kanha RO Sale and Service"
+              alt="RO water purifier and CCTV security camera by Shree Kanha"
               width={1200}
               height={900}
               fetchPriority="high"
               decoding="async"
-              className="relative rounded-3xl border border-border shadow-[var(--shadow-glow)] w-full h-auto"
+              className="relative mx-auto rounded-[28px] border border-white/10 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8)] w-full max-w-5xl"
             />
+            {/* Floating glass cards */}
+            <div className="hidden md:block absolute -left-4 top-10 glass-card rounded-2xl px-4 py-3 animate-float">
+              <div className="flex items-center gap-2.5">
+                <Droplets className="w-4 h-4 text-primary" />
+                <div className="text-left">
+                  <div className="text-[11px] text-muted-foreground">RO Service</div>
+                  <div className="text-sm font-medium">Same-day visit</div>
+                </div>
+              </div>
+            </div>
+            <div className="hidden md:block absolute -right-4 bottom-12 glass-card rounded-2xl px-4 py-3 animate-float" style={{ animationDelay: "1.5s" }}>
+              <div className="flex items-center gap-2.5">
+                <Camera className="w-4 h-4 text-primary" />
+                <div className="text-left">
+                  <div className="text-[11px] text-muted-foreground">CCTV</div>
+                  <div className="text-sm font-medium">Free site survey</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Scroll indicator */}
+          <div className="mt-12 flex justify-center">
+            <div className="w-[22px] h-[34px] rounded-full border border-white/15 flex items-start justify-center p-1.5">
+              <div className="w-[3px] h-2 rounded-full bg-foreground/60 animate-float" />
+            </div>
           </div>
         </div>
 
-        <div className="container mx-auto px-4 mt-16 relative">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+        {/* Stats */}
+        <div className="max-w-5xl mx-auto px-5 mt-16 md:mt-24 reveal">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
-              <div key={s.label} className="glass-card rounded-xl p-4 md:p-5 text-center">
-                <s.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-                <div className="text-2xl md:text-3xl font-bold text-gradient">{s.value}</div>
-                <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.label}</div>
+              <div key={s.label} className="glass-card rounded-2xl p-5 text-center">
+                <s.icon className="w-4 h-4 text-foreground/60 mx-auto mb-2" />
+                <div className="text-2xl md:text-3xl font-semibold tracking-tight">{s.value}</div>
+                <div className="text-[12px] text-muted-foreground mt-1">{s.label}</div>
               </div>
             ))}
           </div>
@@ -139,124 +184,106 @@ function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold">What We <span className="text-gradient">Offer</span></h2>
-          <p className="mt-4 text-muted-foreground">Complete solutions for water purification and security surveillance.</p>
+      <section className="max-w-6xl mx-auto px-5 py-28">
+        <div className="text-center max-w-2xl mx-auto mb-16 reveal">
+          <div className="section-eyebrow mb-4">What we do</div>
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Everything for a <span className="text-gradient-blue">smarter home</span>.</h2>
+          <p className="mt-5 text-foreground/60 text-lg">Complete solutions for water purification and security surveillance.</p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
-            <article key={s.num} className="glass-card rounded-2xl p-7 hover:border-primary/60 transition-all hover:-translate-y-1 group">
-              <div className="flex items-start justify-between mb-5">
-                <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <s.icon className="w-6 h-6" />
+            <article key={s.num} className="reveal glass-card rounded-3xl p-7 hover:border-white/20 hover:-translate-y-1 transition-all duration-500 group">
+              <div className="flex items-start justify-between mb-6">
+                <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <s.icon className="w-5 h-5" />
                 </div>
-                <span className="text-3xl font-bold text-primary/30">{s.num}</span>
+                <span className="text-xs text-foreground/30 font-medium">{s.num}</span>
               </div>
-              <h3 className="text-xl font-bold">{s.title}</h3>
-              <p className="text-muted-foreground mt-2">{s.desc}</p>
-              <Link to="/services" className="inline-flex items-center gap-1 mt-4 text-primary text-sm font-semibold hover:gap-2 transition-all">
-                Learn More <ArrowRight className="w-4 h-4" />
+              <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
+              <p className="text-foreground/60 mt-2 text-[14px] leading-relaxed">{s.desc}</p>
+              <Link to="/services" className="inline-flex items-center gap-1 mt-5 text-primary text-[13px] font-medium hover:gap-2 transition-all">
+                Learn more <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </article>
           ))}
         </div>
       </section>
 
-      {/* PRODUCT CATEGORIES */}
-      <section className="container mx-auto px-4 py-12 grid md:grid-cols-3 gap-6">
-        <Link to="/ro-water-purifier" className="group relative overflow-hidden rounded-3xl p-8 min-h-[320px] flex flex-col justify-end" style={{ background: "var(--gradient-water)" }}>
-          <div className="absolute inset-0 grid-bg opacity-30" />
-          <Droplets className="absolute top-6 right-6 w-28 h-28 text-primary/20 group-hover:scale-110 transition-transform" />
-          <div className="relative">
-            <h3 className="text-2xl md:text-3xl font-bold">RO Water Purifiers</h3>
-            <p className="mt-3 text-muted-foreground">
-              Wall-mounted, under-sink and countertop RO purifiers from Kent, Aquaguard, HUL Pureit and more.
-            </p>
-            <div className="mt-5 inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-              View RO Products <ArrowRight className="w-4 h-4" />
+      {/* PRODUCT SHOWCASE */}
+      <section className="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-5">
+        {[
+          { to: "/ro-water-purifier", icon: Droplets, title: "RO Water Purifiers", desc: "Wall-mounted, under-sink and countertop systems from leading brands.", bg: "var(--gradient-water)" },
+          { to: "/cctv-camera", icon: Camera, title: "CCTV Security", desc: "Bullet, Dome, PTZ and IP cameras (2MP–8MP) — installed end to end.", bg: "var(--gradient-security)" },
+          { to: "/plumbing", icon: Pipette, title: "Plumbing & Geyser", desc: "Installation, repair, leakage fixes and bathroom fittings.", bg: "var(--gradient-hero)" },
+        ].map((c) => (
+          <Link key={c.to} to={c.to} className="reveal group relative overflow-hidden rounded-3xl p-8 min-h-[360px] flex flex-col justify-end border border-white/10 hover:border-white/20 transition" style={{ background: c.bg }}>
+            <div className="absolute inset-0 grid-bg opacity-40" />
+            <c.icon className="absolute top-7 right-7 w-24 h-24 text-white/10 group-hover:scale-110 group-hover:text-white/15 transition-transform duration-700" />
+            <div className="relative">
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{c.title}</h3>
+              <p className="mt-3 text-foreground/60 text-[14px] max-w-xs">{c.desc}</p>
+              <div className="mt-6 inline-flex items-center gap-1.5 text-primary text-sm font-medium group-hover:gap-2.5 transition-all">
+                Explore <ArrowRight className="w-4 h-4" />
+              </div>
             </div>
-          </div>
-        </Link>
-        <Link to="/cctv-camera" className="group relative overflow-hidden rounded-3xl p-8 min-h-[320px] flex flex-col justify-end border border-border" style={{ background: "var(--gradient-security)" }}>
-          <div className="absolute inset-0 grid-bg opacity-30" />
-          <Camera className="absolute top-6 right-6 w-28 h-28 text-primary/20 group-hover:scale-110 transition-transform" />
-          <div className="relative">
-            <h3 className="text-2xl md:text-3xl font-bold">CCTV Security Cameras</h3>
-            <p className="mt-3 text-muted-foreground">
-              Bullet, Dome, PTZ and IP cameras (2MP–8MP) from Hikvision, Dahua, CP Plus and Honeywell.
-            </p>
-            <div className="mt-5 inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-              View CCTV Products <ArrowRight className="w-4 h-4" />
-            </div>
-          </div>
-        </Link>
-        <Link to="/plumbing" className="group relative overflow-hidden rounded-3xl p-8 min-h-[320px] flex flex-col justify-end border border-border" style={{ background: "var(--gradient-hero)" }}>
-          <div className="absolute inset-0 grid-bg opacity-30" />
-          <Pipette className="absolute top-6 right-6 w-28 h-28 text-primary/20 group-hover:scale-110 transition-transform" />
-          <div className="relative">
-            <h3 className="text-2xl md:text-3xl font-bold">Plumbing & Geyser</h3>
-            <p className="mt-3 text-muted-foreground">
-              Geyser installation & repair, leakage fixes, bathroom fittings, water tank cleaning and all plumbing work.
-            </p>
-            <div className="mt-5 inline-flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all">
-              View Plumbing Services <ArrowRight className="w-4 h-4" />
-            </div>
-          </div>
-        </Link>
+          </Link>
+        ))}
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold">Why Customers <span className="text-gradient">Trust Us</span></h2>
+      <section className="max-w-6xl mx-auto px-5 py-28">
+        <div className="text-center max-w-2xl mx-auto mb-16 reveal">
+          <div className="section-eyebrow mb-4">Why choose us</div>
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Built on <span className="text-gradient-blue">trust</span>.</h2>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {why.map((w) => (
-            <div key={w.title} className="glass-card rounded-2xl p-6 text-center hover:border-primary/60 transition">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary-glow mx-auto flex items-center justify-center text-primary-foreground mb-4">
-                <w.icon className="w-7 h-7" />
+            <div key={w.title} className="reveal glass-card rounded-3xl p-7 text-center hover:border-white/20 transition">
+              <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 mx-auto flex items-center justify-center text-primary mb-5">
+                <w.icon className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-lg">{w.title}</h3>
-              <p className="text-sm text-muted-foreground mt-2">{w.desc}</p>
+              <h3 className="font-semibold tracking-tight">{w.title}</h3>
+              <p className="text-[13px] text-foreground/60 mt-2 leading-relaxed">{w.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold">Book a Service in <span className="text-gradient">3 Simple Steps</span></h2>
+      <section className="max-w-6xl mx-auto px-5 py-20">
+        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+          <div className="section-eyebrow mb-4">How it works</div>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Book a service in <span className="text-gradient-blue">three steps</span>.</h2>
         </div>
-        <div className="grid md:grid-cols-3 gap-6 relative">
+        <div className="grid md:grid-cols-3 gap-5">
           {steps.map((s, i) => (
-            <div key={s.n} className="glass-card rounded-2xl p-7 relative">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-glow text-primary-foreground font-bold text-2xl flex items-center justify-center mb-4 shadow-[var(--shadow-glow)]">
-                {s.n}
-              </div>
-              <h3 className="font-bold text-xl">{s.title}</h3>
-              <p className="text-muted-foreground mt-2">{s.desc}</p>
+            <div key={s.n} className="reveal glass-card rounded-3xl p-8 relative">
+              <div className="text-[11px] uppercase tracking-[0.18em] text-primary font-medium">Step {s.n}</div>
+              <h3 className="font-semibold text-xl mt-3 tracking-tight">{s.title}</h3>
+              <p className="text-foreground/60 mt-2 text-[14px]">{s.desc}</p>
               {i < steps.length - 1 && (
-                <ArrowRight className="hidden md:block absolute -right-4 top-1/2 w-6 h-6 text-primary/40" />
+                <ArrowRight className="hidden md:block absolute -right-3 top-1/2 w-5 h-5 text-white/15" />
               )}
             </div>
           ))}
         </div>
         <div className="text-center mt-10">
-          <Button asChild variant="hero" size="lg"><Link to="/book-service">Start Booking</Link></Button>
+          <Button asChild variant="hero" size="lg"><Link to="/book-service">Start booking</Link></Button>
         </div>
       </section>
 
       {/* BRANDS */}
-      <section className="py-16 border-y border-border bg-card/30 overflow-hidden">
-        <div className="container mx-auto px-4 mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-center">Brands We <span className="text-gradient">Work With</span></h2>
+      <section className="py-20 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
+        <div className="max-w-6xl mx-auto px-5 mb-10">
+          <div className="text-center">
+            <div className="section-eyebrow mb-3">Brands we work with</div>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Authorised. Genuine. Warrantied.</h2>
+          </div>
         </div>
         <div className="relative">
-          <div className="flex gap-12 animate-marquee whitespace-nowrap">
+          <div className="flex gap-6 animate-marquee whitespace-nowrap">
             {[...brands, ...brands].map((b, i) => (
-              <div key={i} className="flex items-center justify-center px-8 py-4 glass-card rounded-xl text-lg font-semibold text-muted-foreground hover:text-primary transition shrink-0">
+              <div key={i} className="px-7 py-3.5 rounded-full border border-white/10 bg-white/[0.02] text-[14px] font-medium text-foreground/70 shrink-0">
                 {b}
               </div>
             ))}
@@ -265,40 +292,75 @@ function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold">What Our <span className="text-gradient">Customers Say</span></h2>
+      <section className="max-w-6xl mx-auto px-5 py-28">
+        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+          <div className="section-eyebrow mb-4">Loved across Jaipur</div>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Real customers. <span className="text-gradient-blue">Real results.</span></h2>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-5">
           {reviews.map((r) => (
-            <article key={r.name} className="glass-card rounded-2xl p-6">
-              <div className="flex gap-1 text-primary mb-3">
-                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+            <article key={r.name} className="reveal glass-card rounded-3xl p-7">
+              <div className="flex gap-1 text-primary mb-4">
+                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
               </div>
-              <p className="text-foreground/90">"{r.text}"</p>
-              <div className="mt-5 pt-4 border-t border-border">
-                <div className="font-semibold">{r.name}</div>
-                <div className="text-sm text-muted-foreground">{r.city}</div>
+              <p className="text-foreground/85 text-[15px] leading-relaxed">"{r.text}"</p>
+              <div className="mt-6 pt-5 border-t border-white/5">
+                <div className="font-medium text-sm">{r.name}</div>
+                <div className="text-[12px] text-muted-foreground">{r.city}</div>
               </div>
             </article>
           ))}
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="max-w-3xl mx-auto px-5 py-24">
+        <div className="text-center mb-14 reveal">
+          <div className="section-eyebrow mb-4">Frequently asked</div>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Answers, <span className="text-gradient-blue">simply put</span>.</h2>
+        </div>
+        <div className="divide-y divide-white/5 border-y border-white/5">
+          {faqs.map((f, i) => {
+            const open = openFaq === i;
+            return (
+              <button
+                key={f.q}
+                onClick={() => setOpenFaq(open ? null : i)}
+                className="w-full text-left py-6 group"
+                aria-expanded={open}
+              >
+                <div className="flex items-center justify-between gap-6">
+                  <span className="text-[17px] font-medium tracking-tight">{f.q}</span>
+                  <span className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-foreground/70 group-hover:text-foreground transition shrink-0">
+                    {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </span>
+                </div>
+                <div
+                  className="overflow-hidden transition-all duration-500"
+                  style={{ maxHeight: open ? 200 : 0, opacity: open ? 1 : 0 }}
+                >
+                  <p className="pt-3 text-foreground/65 text-[15px] leading-relaxed pr-12">{f.a}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="glass-card rounded-3xl p-10 md:p-16 text-center relative overflow-hidden">
-          <div className="absolute inset-0 grid-bg opacity-20" />
-          <div className="relative">
-            <h2 className="text-3xl md:text-5xl font-bold">Ready to book your <span className="text-gradient">service?</span></h2>
-            <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-              Same-day service available. Genuine products. Transparent pricing.
+      <section className="max-w-6xl mx-auto px-5 py-24">
+        <div className="relative overflow-hidden rounded-[32px] p-12 md:p-20 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
+          <div className="absolute inset-0 grid-bg opacity-40" />
+          <div className="relative reveal">
+            <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-gradient">Ready when you are.</h2>
+            <p className="mt-5 text-foreground/65 max-w-xl mx-auto text-lg">
+              Same-day service. Genuine products. Transparent pricing.
             </p>
-            <div className="flex flex-wrap gap-3 justify-center mt-8">
-              <Button asChild variant="hero" size="xl"><Link to="/book-service">Book a Service</Link></Button>
-              <Button asChild variant="whatsapp" size="xl">
-                <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="w-5 h-5" /> WhatsApp Us
+            <div className="flex flex-wrap gap-3 justify-center mt-9">
+              <Button asChild variant="hero" size="lg"><Link to="/book-service">Book a service</Link></Button>
+              <Button asChild variant="whatsapp" size="lg">
+                <a href={buildWhatsAppLink("Hi! I need help with RO/CCTV service.")} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="w-4 h-4" /> WhatsApp us
                 </a>
               </Button>
             </div>
