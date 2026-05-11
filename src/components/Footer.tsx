@@ -1,76 +1,85 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, Clock, Instagram } from "lucide-react";
-import { SITE } from "@/lib/site";
-import logo from "@/assets/logo.jpg";
+import { Phone, Mail, MapPin, Clock, Instagram, MessageCircle } from "lucide-react";
+import { SITE, buildWhatsAppLink } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-card/30 mt-20">
-      <div className="container mx-auto px-4 py-14 grid gap-10 md:grid-cols-4">
-        <div>
-          <Link to="/" className="flex items-center gap-2 mb-4">
-            <img src={logo} alt={`${SITE.name} logo`} className="w-10 h-10 rounded-lg object-cover" />
-            <span className="font-bold text-lg">{SITE.name}</span>
+    <footer className="border-t border-white/5 bg-[oklch(0.10_0_0)] mt-24">
+      <div className="max-w-6xl mx-auto px-5 py-16 grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Link to="/" className="text-base font-semibold tracking-tight">
+            {SITE.name}
           </Link>
-          <p className="text-sm text-muted-foreground">{SITE.tagline}</p>
-          <p className="text-sm text-muted-foreground mt-2">
-            Trusted RO & CCTV experts serving {SITE.city} for 7+ years.
+          <p className="text-sm text-muted-foreground mt-3 max-w-sm leading-relaxed">
+            {SITE.tagline}. Serving {SITE.city} for 7+ years with premium
+            installation and dependable after-sales support.
           </p>
           <a
-            href={SITE.instagramUrl}
+            href={buildWhatsAppLink("Hi! I need help with RO/CCTV service.")}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Follow us on Instagram"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group"
+            className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-whatsapp text-whatsapp-foreground text-sm font-medium hover:opacity-90 transition"
           >
-            <span className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#feda75] via-[#fa7e1e] via-40% to-[#d62976] flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
-              <Instagram className="w-5 h-5" />
-            </span>
-            <span>@{SITE.instagram}</span>
+            <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
           </a>
         </div>
 
-        <div>
-          <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h3>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/" className="hover:text-primary">Home</Link></li>
-            <li><Link to="/ro-water-purifier" className="hover:text-primary">RO Purifiers</Link></li>
-            <li><Link to="/cctv-camera" className="hover:text-primary">CCTV Cameras</Link></li>
-            <li><Link to="/plumbing" className="hover:text-primary">Plumbing</Link></li>
-            <li><Link to="/services" className="hover:text-primary">Services</Link></li>
-            <li><Link to="/about" className="hover:text-primary">About</Link></li>
-            <li><Link to="/contact" className="hover:text-primary">Contact</Link></li>
-            <li><Link to="/book-service" className="hover:text-primary">Book a Service</Link></li>
+        <div className="md:col-span-2">
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Shop</h3>
+          <ul className="space-y-2.5 text-[13px] text-muted-foreground">
+            <li><Link to="/ro-water-purifier" className="hover:text-foreground transition">RO Purifiers</Link></li>
+            <li><Link to="/cctv-camera" className="hover:text-foreground transition">CCTV Cameras</Link></li>
+            <li><Link to="/plumbing" className="hover:text-foreground transition">Plumbing</Link></li>
+            <li><Link to="/services" className="hover:text-foreground transition">All Services</Link></li>
           </ul>
         </div>
 
-        <div>
-          <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider">Services</h3>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>RO Installation</li>
-            <li>RO Repair & Service</li>
-            <li>CCTV Installation</li>
-            <li>CCTV Repair</li>
-            <li>Geyser Installation & Repair</li>
-            <li>Plumbing & Bathroom Fittings</li>
-            <li>Annual Maintenance (AMC)</li>
-            <li>Free Site Survey</li>
+        <div className="md:col-span-2">
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Company</h3>
+          <ul className="space-y-2.5 text-[13px] text-muted-foreground">
+            <li><Link to="/about" className="hover:text-foreground transition">About</Link></li>
+            <li><Link to="/contact" className="hover:text-foreground transition">Contact</Link></li>
+            <li><Link to="/book-service" className="hover:text-foreground transition">Book a Service</Link></li>
+            <li>
+              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition inline-flex items-center gap-1.5">
+                <Instagram className="w-3.5 h-3.5" /> Instagram
+              </a>
+            </li>
           </ul>
         </div>
 
-        <div>
-          <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider">Contact</h3>
-          <ul className="space-y-3 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2"><Phone className="w-4 h-4 mt-0.5 text-primary" />{SITE.phone}</li>
-            <li className="flex items-start gap-2"><Mail className="w-4 h-4 mt-0.5 text-primary" />{SITE.email}</li>
-            <li className="flex items-start gap-2"><MapPin className="w-4 h-4 mt-0.5 text-primary" />{SITE.address}</li>
-            <li className="flex items-start gap-2"><Clock className="w-4 h-4 mt-0.5 text-primary" />{SITE.hours}</li>
+        <div className="md:col-span-4">
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Get in touch</h3>
+          <ul className="space-y-3 text-[13px] text-muted-foreground">
+            <li className="flex items-start gap-2.5">
+              <Phone className="w-4 h-4 mt-0.5 text-foreground/70" />
+              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-foreground">{SITE.phone}</a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Mail className="w-4 h-4 mt-0.5 text-foreground/70" />
+              <a href={`mailto:${SITE.email}`} className="hover:text-foreground break-all">{SITE.email}</a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 mt-0.5 text-foreground/70" />
+              <span>{SITE.address}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Clock className="w-4 h-4 mt-0.5 text-foreground/70" />
+              <span>{SITE.hours}</span>
+            </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-border py-5 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} {SITE.name}. Made with ❤️ in India.
+      <div className="border-t border-white/5">
+        <div className="max-w-6xl mx-auto px-5 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[12px] text-muted-foreground">
+          <div>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
+          <div className="flex gap-5">
+            <Link to="/contact" className="hover:text-foreground">Support</Link>
+            <Link to="/about" className="hover:text-foreground">Company</Link>
+            <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Instagram</a>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -13,7 +13,8 @@ const URLS = [
   { loc: "/contact", priority: "0.8", changefreq: "monthly" },
 ];
 
-export const Route = createFileRoute("/sitemap.xml")({
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const Route = createFileRoute("/sitemap.xml")(({
   server: {
     handlers: {
       GET: async () => {
@@ -34,4 +35,5 @@ export const Route = createFileRoute("/sitemap.xml")({
       },
     },
   },
-});
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+}) as any);
