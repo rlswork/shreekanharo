@@ -273,8 +273,8 @@ function HomePage() {
       </section>
 
       {/* BRANDS */}
-      <section className="py-20 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
-        <div className="max-w-6xl mx-auto px-5 mb-10">
+      <section className="py-14 md:py-16 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
+        <div className="max-w-6xl mx-auto px-5 mb-8">
           <div className="text-center">
             <div className="section-eyebrow mb-3">Brands we work with</div>
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Authorised. Genuine. Warrantied.</h2>
