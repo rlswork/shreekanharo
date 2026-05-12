@@ -129,7 +129,7 @@ function HomePage() {
           </div>
 
           {/* Hero visual */}
-          <div className="relative mt-16 md:mt-20 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+          <div className="relative mt-12 md:mt-16 animate-fade-up" style={{ animationDelay: "0.5s" }}>
             <div className="absolute -inset-10 bg-gradient-to-tr from-primary/20 via-transparent to-primary-glow/10 blur-3xl" />
             <img
               src={heroImg}
