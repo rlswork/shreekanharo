@@ -231,8 +231,8 @@ function HomePage() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="max-w-6xl mx-auto px-5 py-28">
-        <div className="text-center max-w-2xl mx-auto mb-16 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12 reveal">
           <div className="section-eyebrow mb-4">Why choose us</div>
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Built on <span className="text-gradient-blue">trust</span>.</h2>
         </div>
