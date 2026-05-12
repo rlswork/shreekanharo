@@ -1,12 +1,14 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
-import { BackToTop } from "@/components/BackToTop";
-import { CookieBanner } from "@/components/CookieBanner";
-import { Toaster } from "@/components/ui/sonner";
 import { SITE } from "@/lib/site";
+
+const FloatingWhatsApp = lazy(() => import("@/components/FloatingWhatsApp").then(m => ({ default: m.FloatingWhatsApp })));
+const BackToTop = lazy(() => import("@/components/BackToTop").then(m => ({ default: m.BackToTop })));
+const CookieBanner = lazy(() => import("@/components/CookieBanner").then(m => ({ default: m.CookieBanner })));
+const Toaster = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
 
 function NotFoundComponent() {
   return (
@@ -88,10 +90,12 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
-      <FloatingWhatsApp />
-      <BackToTop />
-      <CookieBanner />
-      <Toaster />
+      <Suspense fallback={null}>
+        <FloatingWhatsApp />
+        <BackToTop />
+        <CookieBanner />
+        <Toaster />
+      </Suspense>
     </div>
   );
 }
