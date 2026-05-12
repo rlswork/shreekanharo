@@ -184,8 +184,8 @@ function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section className="max-w-6xl mx-auto px-5 py-28">
-        <div className="text-center max-w-2xl mx-auto mb-16 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12 reveal">
           <div className="section-eyebrow mb-4">What we do</div>
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Everything for a <span className="text-gradient-blue">smarter home</span>.</h2>
           <p className="mt-5 text-foreground/60 text-lg">Complete solutions for water purification and security surveillance.</p>
