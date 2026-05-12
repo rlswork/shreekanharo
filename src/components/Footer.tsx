@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/5 bg-[oklch(0.10_0_0)] mt-8">
       <div className="max-w-6xl mx-auto px-5 py-12 md:py-14 grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
           <Link to="/" className="text-base font-semibold tracking-tight">
             {SITE.name}
           </Link>
@@ -25,17 +25,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Shop</h3>
-          <ul className="space-y-2.5 text-[13px] text-muted-foreground">
-            <li><Link to="/ro-water-purifier" className="hover:text-foreground transition">RO Purifiers</Link></li>
-            <li><Link to="/cctv-camera" className="hover:text-foreground transition">CCTV Cameras</Link></li>
-            <li><Link to="/plumbing" className="hover:text-foreground transition">Plumbing</Link></li>
-            <li><Link to="/services" className="hover:text-foreground transition">All Services</Link></li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-2">
-          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Company</h3>
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Quick Links</h3>
           <ul className="space-y-2.5 text-[13px] text-muted-foreground">
             <li><Link to="/about" className="hover:text-foreground transition">About</Link></li>
             <li><Link to="/contact" className="hover:text-foreground transition">Contact</Link></li>
@@ -45,6 +35,20 @@ export function Footer() {
                 <Instagram className="w-3.5 h-3.5" /> Instagram
               </a>
             </li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Services</h3>
+          <ul className="space-y-2.5 text-[13px] text-muted-foreground">
+            <li><Link to="/ro-water-purifier" className="hover:text-foreground transition">RO Installation</Link></li>
+            <li><Link to="/ro-water-purifier" className="hover:text-foreground transition">RO Repair & Service</Link></li>
+            <li><Link to="/cctv-camera" className="hover:text-foreground transition">CCTV Installation</Link></li>
+            <li><Link to="/cctv-camera" className="hover:text-foreground transition">CCTV Repair</Link></li>
+            <li><Link to="/services" className="hover:text-foreground transition">Geyser Installation & Repair</Link></li>
+            <li><Link to="/plumbing" className="hover:text-foreground transition">Plumbing & Bathroom Fittings</Link></li>
+            <li><Link to="/services" className="hover:text-foreground transition">Annual Maintenance (AMC)</Link></li>
+            <li><Link to="/book-service" className="hover:text-foreground transition">Free Site Survey</Link></li>
           </ul>
         </div>
 
