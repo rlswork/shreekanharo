@@ -201,8 +201,8 @@ function HomePage() {
               </div>
               <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
               <p className="text-foreground/60 mt-2 text-[14px] leading-relaxed">{s.desc}</p>
-              <Link to="/services" className="inline-flex items-center gap-1 mt-5 text-primary text-[13px] font-medium hover:gap-2 transition-all">
-                Learn more <ArrowRight className="w-3.5 h-3.5" />
+              <Link to="/services" aria-label={`Learn more about ${s.title}`} className="inline-flex items-center gap-1 mt-5 text-primary text-[13px] font-medium hover:gap-2 transition-all">
+                Learn more about {s.title} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </article>
           ))}
