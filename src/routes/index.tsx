@@ -267,7 +267,7 @@ function HomePage() {
             </div>
           ))}
         </div>
-        <div className="text-center mt-10">
+        <div className="text-center mt-8">
           <Button asChild variant="hero" size="lg"><Link to="/book-service">Start booking</Link></Button>
         </div>
       </section>
