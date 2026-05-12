@@ -348,8 +348,8 @@ function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-6xl mx-auto px-5 py-24">
-        <div className="relative overflow-hidden rounded-[32px] p-12 md:p-20 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
+      <section className="max-w-6xl mx-auto px-5 pt-10 pb-16 md:pt-12 md:pb-20">
+        <div className="relative overflow-hidden rounded-[32px] p-10 md:p-16 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
           <div className="absolute inset-0 grid-bg opacity-40" />
           <div className="relative reveal">
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-gradient">Ready when you are.</h2>
