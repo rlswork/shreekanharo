@@ -15,7 +15,7 @@ export const Route = createFileRoute("/plumbing")({
       { property: "og:description", content: "Geyser installation, plumbing repair, bathroom fittings & more — by certified plumbers." },
       { name: "keywords", content: `plumber in ${SITE.city}, geyser installation ${SITE.city}, geyser repair near me, pipe leakage repair, bathroom fittings, water tank cleaning ${SITE.city}` },
     ],
-    links: [{ rel: "canonical", href: "/plumbing" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/plumbing" }],
   }),
   component: PlumbingPage,
 });

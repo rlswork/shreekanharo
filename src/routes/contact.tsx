@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: `Contact ${SITE.name}` },
       { property: "og:description", content: "Call, WhatsApp or visit our shop in your city." },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/contact" }],
   }),
   component: ContactPage,
 });
