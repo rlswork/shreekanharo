@@ -98,7 +98,7 @@ function HomePage() {
   return (
     <>
       {/* HERO — cinematic */}
-      <section className="relative overflow-hidden pt-24 md:pt-32 pb-16 md:pb-24 spotlight" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden pt-20 md:pt-28 pb-10 md:pb-16 spotlight" style={{ background: "var(--gradient-hero)" }}>
         <div className="absolute inset-0 grid-bg opacity-60" />
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-primary/10 blur-3xl animate-float" />
 
