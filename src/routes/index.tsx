@@ -98,7 +98,7 @@ function HomePage() {
   return (
     <>
       {/* HERO — cinematic */}
-      <section className="relative overflow-hidden pt-24 md:pt-32 pb-16 md:pb-24 spotlight" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden pt-20 md:pt-28 pb-10 md:pb-16 spotlight" style={{ background: "var(--gradient-hero)" }}>
         <div className="absolute inset-0 grid-bg opacity-60" />
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-primary/10 blur-3xl animate-float" />
 
@@ -129,7 +129,7 @@ function HomePage() {
           </div>
 
           {/* Hero visual */}
-          <div className="relative mt-16 md:mt-20 animate-fade-up" style={{ animationDelay: "0.5s" }}>
+          <div className="relative mt-12 md:mt-16 animate-fade-up" style={{ animationDelay: "0.5s" }}>
             <div className="absolute -inset-10 bg-gradient-to-tr from-primary/20 via-transparent to-primary-glow/10 blur-3xl" />
             <img
               src={heroImg}
@@ -162,7 +162,7 @@ function HomePage() {
           </div>
 
           {/* Scroll indicator */}
-          <div className="mt-12 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <div className="w-[22px] h-[34px] rounded-full border border-white/15 flex items-start justify-center p-1.5">
               <div className="w-[3px] h-2 rounded-full bg-foreground/60 animate-float" />
             </div>
@@ -170,7 +170,7 @@ function HomePage() {
         </div>
 
         {/* Stats */}
-        <div className="max-w-5xl mx-auto px-5 mt-16 md:mt-24 reveal">
+        <div className="max-w-5xl mx-auto px-5 mt-12 md:mt-16 reveal">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
               <div key={s.label} className="glass-card rounded-2xl p-5 text-center">
@@ -184,8 +184,8 @@ function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section className="max-w-6xl mx-auto px-5 py-28">
-        <div className="text-center max-w-2xl mx-auto mb-16 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12 reveal">
           <div className="section-eyebrow mb-4">What we do</div>
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Everything for a <span className="text-gradient-blue">smarter home</span>.</h2>
           <p className="mt-5 text-foreground/60 text-lg">Complete solutions for water purification and security surveillance.</p>
@@ -210,7 +210,7 @@ function HomePage() {
       </section>
 
       {/* PRODUCT SHOWCASE */}
-      <section className="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-5">
+      <section className="max-w-6xl mx-auto px-5 py-8 md:py-10 grid md:grid-cols-3 gap-5">
         {[
           { to: "/ro-water-purifier", icon: Droplets, title: "RO Water Purifiers", desc: "Wall-mounted, under-sink and countertop systems from leading brands.", bg: "var(--gradient-water)" },
           { to: "/cctv-camera", icon: Camera, title: "CCTV Security", desc: "Bullet, Dome, PTZ and IP cameras (2MP–8MP) — installed end to end.", bg: "var(--gradient-security)" },
@@ -231,8 +231,8 @@ function HomePage() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="max-w-6xl mx-auto px-5 py-28">
-        <div className="text-center max-w-2xl mx-auto mb-16 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12 reveal">
           <div className="section-eyebrow mb-4">Why choose us</div>
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Built on <span className="text-gradient-blue">trust</span>.</h2>
         </div>
@@ -250,8 +250,8 @@ function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="max-w-6xl mx-auto px-5 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-14 md:py-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 reveal">
           <div className="section-eyebrow mb-4">How it works</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Book a service in <span className="text-gradient-blue">three steps</span>.</h2>
         </div>
@@ -267,14 +267,14 @@ function HomePage() {
             </div>
           ))}
         </div>
-        <div className="text-center mt-10">
+        <div className="text-center mt-8">
           <Button asChild variant="hero" size="lg"><Link to="/book-service">Start booking</Link></Button>
         </div>
       </section>
 
       {/* BRANDS */}
-      <section className="py-20 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
-        <div className="max-w-6xl mx-auto px-5 mb-10">
+      <section className="py-14 md:py-16 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
+        <div className="max-w-6xl mx-auto px-5 mb-8">
           <div className="text-center">
             <div className="section-eyebrow mb-3">Brands we work with</div>
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Authorised. Genuine. Warrantied.</h2>
@@ -292,8 +292,8 @@ function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="max-w-6xl mx-auto px-5 py-28">
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 reveal">
           <div className="section-eyebrow mb-4">Loved across Jaipur</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Real customers. <span className="text-gradient-blue">Real results.</span></h2>
         </div>
@@ -314,8 +314,8 @@ function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-5 py-24">
-        <div className="text-center mb-14 reveal">
+      <section className="max-w-3xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center mb-10 reveal">
           <div className="section-eyebrow mb-4">Frequently asked</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Answers, <span className="text-gradient-blue">simply put</span>.</h2>
         </div>
@@ -348,8 +348,8 @@ function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="max-w-6xl mx-auto px-5 py-24">
-        <div className="relative overflow-hidden rounded-[32px] p-12 md:p-20 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
+      <section className="max-w-6xl mx-auto px-5 pt-10 pb-16 md:pt-12 md:pb-20">
+        <div className="relative overflow-hidden rounded-[32px] p-10 md:p-16 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
           <div className="absolute inset-0 grid-bg opacity-40" />
           <div className="relative reveal">
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-gradient">Ready when you are.</h2>

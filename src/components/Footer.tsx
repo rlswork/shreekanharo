@@ -4,8 +4,8 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-[oklch(0.10_0_0)] mt-24">
-      <div className="max-w-6xl mx-auto px-5 py-16 grid gap-12 md:grid-cols-12">
+    <footer className="border-t border-white/5 bg-[oklch(0.10_0_0)] mt-8">
+      <div className="max-w-6xl mx-auto px-5 py-12 md:py-14 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
           <Link to="/" className="text-base font-semibold tracking-tight">
             {SITE.name}
