@@ -250,8 +250,8 @@ function HomePage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="max-w-6xl mx-auto px-5 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+      <section className="max-w-6xl mx-auto px-5 py-14 md:py-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 reveal">
           <div className="section-eyebrow mb-4">How it works</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Book a service in <span className="text-gradient-blue">three steps</span>.</h2>
         </div>
