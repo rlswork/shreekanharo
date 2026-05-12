@@ -90,10 +90,12 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
-      <FloatingWhatsApp />
-      <BackToTop />
-      <CookieBanner />
-      <Toaster />
+      <Suspense fallback={null}>
+        <FloatingWhatsApp />
+        <BackToTop />
+        <CookieBanner />
+        <Toaster />
+      </Suspense>
     </div>
   );
 }
