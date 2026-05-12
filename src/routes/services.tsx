@@ -11,7 +11,7 @@ export const Route = createFileRoute("/services")({
       { property: "og:title", content: `RO, CCTV & Plumbing Services in ${SITE.city}` },
       { property: "og:description", content: "Installation, repair, AMC, plumbing and free site survey." },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/services" }],
   }),
   component: ServicesPage,
 });

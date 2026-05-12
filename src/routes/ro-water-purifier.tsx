@@ -12,7 +12,7 @@ export const Route = createFileRoute("/ro-water-purifier")({
       { property: "og:description", content: "Sales, installation, repair and AMC for all major RO purifier brands." },
       { name: "keywords", content: "RO water purifier service, RO repair near me, Kent RO service, Aquaguard service, RO AMC plan" },
     ],
-    links: [{ rel: "canonical", href: "/ro-water-purifier" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/ro-water-purifier" }],
   }),
   component: ROPage,
 });

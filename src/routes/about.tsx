@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: `About ${SITE.name}` },
       { property: "og:description", content: "7+ years of trusted RO and CCTV expertise in your city." },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/about" }],
   }),
   component: AboutPage,
 });

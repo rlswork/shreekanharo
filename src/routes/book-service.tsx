@@ -25,7 +25,7 @@ export const Route = createFileRoute("/book-service")({
       { property: "og:title", content: `Book a Service | ${SITE.name}` },
       { property: "og:description", content: "Book online and get instant WhatsApp confirmation." },
     ],
-    links: [{ rel: "canonical", href: "/book-service" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/book-service" }],
   }),
   component: BookServicePage,
 });

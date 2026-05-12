@@ -12,7 +12,7 @@ export const Route = createFileRoute("/cctv-camera")({
       { property: "og:description", content: "Bullet, Dome, PTZ and IP cameras. Hikvision, CP Plus, Dahua." },
       { name: "keywords", content: "CCTV installation cost, CCTV camera installation, Hikvision dealer, CP Plus, security camera repair" },
     ],
-    links: [{ rel: "canonical", href: "/cctv-camera" }],
+    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/cctv-camera" }],
   }),
   component: CCTVPage,
 });
