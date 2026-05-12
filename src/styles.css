@@ -82,7 +82,7 @@
   --popover-foreground: oklch(0.97 0.003 250);
 
   /* Apple system blue */
-  --primary: oklch(0.62 0.19 255);            /* #0071E3 */
+  --primary: oklch(0.50 0.19 255);            /* darkened for WCAG AA contrast on white text */
   --primary-foreground: oklch(0.99 0 0);
   --primary-glow: oklch(0.74 0.16 245);
 
@@ -99,7 +99,7 @@
   --input: oklch(1 0 0 / 6%);
   --ring: oklch(0.62 0.19 255);
 
-  --whatsapp: oklch(0.68 0.18 145);
+  --whatsapp: oklch(0.50 0.15 145);
   --whatsapp-foreground: oklch(0.99 0 0);
 
   /* Cinematic gradients & shadows */
