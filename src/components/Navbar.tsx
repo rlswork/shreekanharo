@@ -32,14 +32,14 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 h-12 md:h-14">
-        <Link to="/" className="flex items-center gap-2 group">
+        <Link to="/" className="flex items-center gap-2.5 group min-w-0">
           <img
             src={logo}
             alt={`${SITE.name} logo`}
-            className="w-7 h-7 rounded-md object-cover opacity-95"
+            className="w-7 h-7 rounded-md object-cover opacity-95 shrink-0"
           />
-          <span className="font-semibold text-[13px] tracking-tight hidden sm:inline">
-            Shree Kanha
+          <span className="font-semibold tracking-tight truncate text-[12px] sm:text-[13px] md:text-[14px] leading-tight">
+            Shree Kanha RO Sale and Service
           </span>
         </Link>
 
