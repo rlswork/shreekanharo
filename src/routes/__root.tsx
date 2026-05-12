@@ -55,7 +55,9 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "dns-prefetch", href: "https://fonts.gstatic.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" } as never,
+      { rel: "preconnect", href: "https://cdn.gpteng.co", crossOrigin: "anonymous" } as never,
+      { rel: "dns-prefetch", href: "https://cdn.gpteng.co" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap", media: "print", ["onload" as never]: "this.media='all'" } as never,
     ],
   }),
