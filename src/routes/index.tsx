@@ -314,8 +314,8 @@ function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-5 py-24">
-        <div className="text-center mb-14 reveal">
+      <section className="max-w-3xl mx-auto px-5 py-16 md:py-20">
+        <div className="text-center mb-10 reveal">
           <div className="section-eyebrow mb-4">Frequently asked</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Answers, <span className="text-gradient-blue">simply put</span>.</h2>
         </div>
