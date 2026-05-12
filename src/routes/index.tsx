@@ -162,7 +162,7 @@ function HomePage() {
           </div>
 
           {/* Scroll indicator */}
-          <div className="mt-12 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <div className="w-[22px] h-[34px] rounded-full border border-white/15 flex items-start justify-center p-1.5">
               <div className="w-[3px] h-2 rounded-full bg-foreground/60 animate-float" />
             </div>
@@ -170,7 +170,7 @@ function HomePage() {
         </div>
 
         {/* Stats */}
-        <div className="max-w-5xl mx-auto px-5 mt-16 md:mt-24 reveal">
+        <div className="max-w-5xl mx-auto px-5 mt-12 md:mt-16 reveal">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
               <div key={s.label} className="glass-card rounded-2xl p-5 text-center">
