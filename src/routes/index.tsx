@@ -210,7 +210,7 @@ function HomePage() {
       </section>
 
       {/* PRODUCT SHOWCASE */}
-      <section className="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-5">
+      <section className="max-w-6xl mx-auto px-5 py-8 md:py-10 grid md:grid-cols-3 gap-5">
         {[
           { to: "/ro-water-purifier", icon: Droplets, title: "RO Water Purifiers", desc: "Wall-mounted, under-sink and countertop systems from leading brands.", bg: "var(--gradient-water)" },
           { to: "/cctv-camera", icon: Camera, title: "CCTV Security", desc: "Bullet, Dome, PTZ and IP cameras (2MP–8MP) — installed end to end.", bg: "var(--gradient-security)" },
