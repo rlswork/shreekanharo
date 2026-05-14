@@ -6,10 +6,11 @@ import { SITE } from "@/lib/site";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: `RO, CCTV & Plumbing Service, Repair & AMC Plans in ${SITE.city}` },
-      { name: "description", content: `Complete RO water purifier, CCTV camera and plumbing services in ${SITE.city} — installation, repair, AMC, geyser fitting and free site survey. Same-day service.` },
+      { title: `RO, CCTV & Plumbing Services in ${SITE.city}` },
+      { name: "description", content: `Complete RO water purifier, CCTV camera and plumbing services in ${SITE.city} — installation, repair, AMC, geyser fitting and free site survey.` },
       { property: "og:title", content: `RO, CCTV & Plumbing Services in ${SITE.city}` },
       { property: "og:description", content: "Installation, repair, AMC, plumbing and free site survey." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/services" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/services" }],
   }),
@@ -33,7 +34,7 @@ function ServicesPage() {
     <div className="pt-24">
       <section className="container mx-auto px-4 py-16 text-center">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-          Our <span className="text-gradient">Services</span>
+          RO, CCTV &amp; <span className="text-gradient">Plumbing Services</span> in {SITE.city}
         </h1>
         <p className="mt-5 text-lg text-muted-foreground max-w-2xl mx-auto">
           Complete solutions for water purification and security surveillance in {SITE.city}.
@@ -41,6 +42,9 @@ function ServicesPage() {
       </section>
 
       <section className="container mx-auto px-4 pb-20">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-center mb-8">
+          What we offer
+        </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s) => (
             <article key={s.num} className="glass-card rounded-2xl p-7 hover:border-primary/60 transition-all hover:-translate-y-1 group">

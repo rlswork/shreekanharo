@@ -13,10 +13,11 @@ import heroImg from "@/assets/hero-split.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `RO Water Purifier & CCTV Camera Sales, Service & Installation | ${SITE.city}` },
-      { name: "description", content: `Expert RO water purifier and CCTV camera sales, installation, and repair service in ${SITE.city}. Same-day service. Call now or book online!` },
-      { property: "og:title", content: `${SITE.name} — RO & CCTV Service in ${SITE.city}` },
+      { title: `RO Water Purifier & CCTV Camera Service in ${SITE.city}` },
+      { name: "description", content: `Expert RO water purifier and CCTV camera sales, installation, and repair in ${SITE.city}. Same-day service. Book online!` },
+      { property: "og:title", content: `RO & CCTV Service in ${SITE.city} – ${SITE.name}` },
       { property: "og:description", content: "Sales, installation and repair for RO purifiers and CCTV cameras. 7+ years of trust." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/" },
       { property: "og:image", content: heroImg },
       { name: "twitter:image", content: heroImg },
       { name: "keywords", content: `RO water purifier service in ${SITE.city}, CCTV camera installation in ${SITE.city}, RO repair near me, CCTV installation cost, best RO purifier service, RO AMC plan` },
@@ -36,6 +37,18 @@ export const Route = createFileRoute("/")({
           email: SITE.email,
           address: { "@type": "PostalAddress", streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: "IN" },
           openingHours: "Mo-Sa 09:00-19:00",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }),
       },
     ],
@@ -109,8 +122,8 @@ function HomePage() {
           </div>
 
           <h1 className="hero-headline text-gradient animate-blur-in">
-            Pure Water.<br />Smart Security.<br />
-            <span className="text-gradient-blue">Premium Living.</span>
+            RO Water Purifier &amp;<br />CCTV Camera Service<br />
+            <span className="text-gradient-blue">in {SITE.city}.</span>
           </h1>
 
           <p className="mt-7 text-lg md:text-xl text-foreground/65 max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>

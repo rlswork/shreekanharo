@@ -6,10 +6,11 @@ import { SITE } from "@/lib/site";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: `About Us | Trusted RO & CCTV Experts in ${SITE.city}` },
+      { title: `About | Trusted RO & CCTV Experts in ${SITE.city}` },
       { name: "description", content: `${SITE.name} — 7+ years of trusted RO water purifier and CCTV camera service in ${SITE.city}. 500+ happy customers.` },
       { property: "og:title", content: `About ${SITE.name}` },
       { property: "og:description", content: "7+ years of trusted RO and CCTV expertise in your city." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/about" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/about" }],
   }),

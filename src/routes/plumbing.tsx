@@ -9,10 +9,11 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 export const Route = createFileRoute("/plumbing")({
   head: () => ({
     meta: [
-      { title: `Plumber & Geyser Service in ${SITE.city} | ${SITE.name}` },
-      { name: "description", content: `Expert plumbing services in ${SITE.city} — geyser installation & repair, tap and pipe leakage fix, bathroom fittings, drain cleaning and water tank cleaning. Same-day service.` },
+      { title: `Plumber & Geyser Service in ${SITE.city}` },
+      { name: "description", content: `Expert plumbing services in ${SITE.city} — geyser installation & repair, tap and pipe leakage fix, bathroom fittings, drain cleaning and water tank cleaning.` },
       { property: "og:title", content: `Plumbing & Geyser Services in ${SITE.city}` },
       { property: "og:description", content: "Geyser installation, plumbing repair, bathroom fittings & more — by certified plumbers." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/plumbing" },
       { name: "keywords", content: `plumber in ${SITE.city}, geyser installation ${SITE.city}, geyser repair near me, pipe leakage repair, bathroom fittings, water tank cleaning ${SITE.city}` },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/plumbing" }],
