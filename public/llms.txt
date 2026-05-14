@@ -1,0 +1,14 @@
+# Shree Kanha RO Sale and Service
+
+> RO water purifier, CCTV camera and plumbing sales, installation and repair service in Jaipur, India. 7+ years of trusted local service with same-day visits and free site surveys.
+
+## Pages
+
+- [Home](/): Overview of RO, CCTV and plumbing services in Jaipur.
+- [RO Water Purifier](/ro-water-purifier): RO installation, repair and AMC for Kent, Aquaguard, Livpure, HUL Pureit, AO Smith, Havells.
+- [CCTV Camera](/cctv-camera): CCTV installation and repair — Hikvision, CP Plus, Dahua, DVR/NVR setup.
+- [Plumbing & Geyser](/plumbing): Geyser installation/repair, pipe leakage, bathroom fittings and water tank cleaning.
+- [Services](/services): Full list of services with pricing and AMC plans.
+- [About](/about): Company background and 500+ customer track record.
+- [Book a Service](/book-service): Online booking form with WhatsApp confirmation.
+- [Contact](/contact): Phone, email, WhatsApp and shop address in Jaipur.

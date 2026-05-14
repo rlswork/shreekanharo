@@ -65,8 +65,8 @@ function ROPage() {
               
               <div className="flex gap-2 mt-5">
                 <Button asChild size="sm" className="flex-1"><Link to="/book-service">Get a Quote</Link></Button>
-                <Button asChild size="sm" variant="whatsapp">
-                  <a href={buildWhatsAppLink(`Hi! I'm interested in the ${p.name}. Please share details.`)} target="_blank" rel="noopener noreferrer">
+                <Button asChild size="sm" variant="whatsapp" aria-label={`WhatsApp us about ${p.name}`}>
+                  <a href={buildWhatsAppLink(`Hi! I'm interested in the ${p.name}. Please share details.`)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp us about ${p.name}`}>
                     <MessageCircle className="w-4 h-4" />
                   </a>
                 </Button>
