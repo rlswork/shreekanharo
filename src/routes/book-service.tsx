@@ -132,41 +132,41 @@ function BookServicePage() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="glass-card rounded-2xl p-6 md:p-8 space-y-5">
           <div className="grid md:grid-cols-2 gap-5">
             <div>
-              <Label>Full Name *</Label>
-              <Input {...form.register("name")} placeholder="Your full name" className="mt-1.5" />
+              <Label htmlFor="bs-name">Full Name *</Label>
+              <Input id="bs-name" {...form.register("name")} placeholder="Your full name" className="mt-1.5" />
               {errors.name && <p className="text-xs text-destructive mt-1">{errors.name.message}</p>}
             </div>
             <div>
-              <Label>Mobile Number *</Label>
-              <Input {...form.register("mobile")} placeholder="10-digit mobile" inputMode="numeric" maxLength={10} className="mt-1.5" />
+              <Label htmlFor="bs-mobile">Mobile Number *</Label>
+              <Input id="bs-mobile" {...form.register("mobile")} placeholder="10-digit mobile" inputMode="numeric" maxLength={10} className="mt-1.5" />
               {errors.mobile && <p className="text-xs text-destructive mt-1">{errors.mobile.message}</p>}
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
             <div>
-              <Label>Email Address</Label>
-              <Input type="email" {...form.register("email")} placeholder="you@example.com" className="mt-1.5" />
+              <Label htmlFor="bs-email">Email Address</Label>
+              <Input id="bs-email" type="email" {...form.register("email")} placeholder="you@example.com" className="mt-1.5" />
               {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
             </div>
             <div>
-              <Label>City / Area *</Label>
-              <Input {...form.register("city")} placeholder="e.g. Jaipur" className="mt-1.5" />
+              <Label htmlFor="bs-city">City / Area *</Label>
+              <Input id="bs-city" {...form.register("city")} placeholder="e.g. Jaipur" className="mt-1.5" />
               {errors.city && <p className="text-xs text-destructive mt-1">{errors.city.message}</p>}
             </div>
           </div>
 
           <div>
-            <Label>Full Address *</Label>
-            <Textarea {...form.register("address")} placeholder="House / shop no., street, landmark" className="mt-1.5" rows={2} />
+            <Label htmlFor="bs-address">Full Address *</Label>
+            <Textarea id="bs-address" {...form.register("address")} placeholder="House / shop no., street, landmark" className="mt-1.5" rows={2} />
             {errors.address && <p className="text-xs text-destructive mt-1">{errors.address.message}</p>}
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
             <div>
-              <Label>Service Type *</Label>
+              <Label htmlFor="bs-service">Service Type *</Label>
               <Select onValueChange={(v) => form.setValue("serviceType", v as FormData["serviceType"], { shouldValidate: true })}>
-                <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select service" /></SelectTrigger>
+                <SelectTrigger id="bs-service" className="mt-1.5"><SelectValue placeholder="Select service" /></SelectTrigger>
                 <SelectContent>
                   {SERVICE_TYPES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
                 </SelectContent>
@@ -174,17 +174,17 @@ function BookServicePage() {
               {errors.serviceType && <p className="text-xs text-destructive mt-1">{errors.serviceType.message}</p>}
             </div>
             <div>
-              <Label>Product Brand</Label>
-              <Input {...form.register("brand")} placeholder="e.g. Kent, Hikvision" className="mt-1.5" />
+              <Label htmlFor="bs-brand">Product Brand</Label>
+              <Input id="bs-brand" {...form.register("brand")} placeholder="e.g. Kent, Hikvision" className="mt-1.5" />
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5">
             <div className="flex flex-col">
-              <Label>Preferred Date *</Label>
+              <Label htmlFor="bs-date">Preferred Date *</Label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button type="button" variant="outline" className={cn("mt-1.5 justify-start text-left font-normal", !form.watch("date") && "text-muted-foreground")}>
+                  <Button id="bs-date" type="button" variant="outline" className={cn("mt-1.5 justify-start text-left font-normal", !form.watch("date") && "text-muted-foreground")}>
                     <CalendarIcon className="w-4 h-4" />
                     {form.watch("date") ? format(form.watch("date"), "PPP") : "Pick a date"}
                   </Button>
@@ -203,9 +203,9 @@ function BookServicePage() {
               {errors.date && <p className="text-xs text-destructive mt-1">{errors.date.message}</p>}
             </div>
             <div>
-              <Label>Preferred Time Slot *</Label>
+              <Label htmlFor="bs-time">Preferred Time Slot *</Label>
               <Select onValueChange={(v) => form.setValue("timeSlot", v as FormData["timeSlot"], { shouldValidate: true })}>
-                <SelectTrigger className="mt-1.5"><SelectValue placeholder="Select time slot" /></SelectTrigger>
+                <SelectTrigger id="bs-time" className="mt-1.5"><SelectValue placeholder="Select time slot" /></SelectTrigger>
                 <SelectContent>
                   {TIME_SLOTS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
                 </SelectContent>
@@ -215,8 +215,8 @@ function BookServicePage() {
           </div>
 
           <div>
-            <Label>Problem Description</Label>
-            <Textarea {...form.register("problem")} placeholder="Briefly describe the issue" rows={3} className="mt-1.5" />
+            <Label htmlFor="bs-problem">Problem Description</Label>
+            <Textarea id="bs-problem" {...form.register("problem")} placeholder="Briefly describe the issue" rows={3} className="mt-1.5" />
           </div>
 
           <Button type="submit" variant="hero" size="xl" className="w-full">
