@@ -6,10 +6,11 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: `Contact Us | RO & CCTV Service in ${SITE.city} — Call or WhatsApp` },
+      { title: `Contact RO & CCTV Service in ${SITE.city}` },
       { name: "description", content: `Contact ${SITE.name} for RO water purifier and CCTV camera service in ${SITE.city}. Call, email or WhatsApp now.` },
       { property: "og:title", content: `Contact ${SITE.name}` },
       { property: "og:description", content: "Call, WhatsApp or visit our shop in your city." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/contact" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/contact" }],
   }),
@@ -29,7 +30,7 @@ function ContactPage() {
     <div className="pt-24">
       <section className="container mx-auto px-4 py-16 text-center">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-          Get in <span className="text-gradient">Touch</span>
+          Contact <span className="text-gradient">RO &amp; CCTV Service</span> in {SITE.city}
         </h1>
         <p className="mt-5 text-lg text-muted-foreground max-w-xl mx-auto">
           Have questions? Want a free site survey? Call, WhatsApp, or visit our shop in {SITE.city}.

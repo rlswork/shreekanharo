@@ -6,10 +6,11 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 export const Route = createFileRoute("/cctv-camera")({
   head: () => ({
     meta: [
-      { title: `CCTV Camera Installation & Repair in ${SITE.city} | Hikvision, CP Plus, Dahua` },
+      { title: `CCTV Camera Installation & Repair in ${SITE.city}` },
       { name: "description", content: `Professional CCTV security camera installation and repair in ${SITE.city}. HD cameras, DVR/NVR setup. Free site survey. Book now!` },
       { property: "og:title", content: `CCTV Camera Installation in ${SITE.city}` },
       { property: "og:description", content: "Bullet, Dome, PTZ and IP cameras. Hikvision, CP Plus, Dahua." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/cctv-camera" },
       { name: "keywords", content: "CCTV installation cost, CCTV camera installation, Hikvision dealer, CP Plus, security camera repair" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/cctv-camera" }],
@@ -62,8 +63,8 @@ function CCTVPage() {
               
               <div className="flex gap-2 mt-5">
                 <Button asChild size="sm" className="flex-1"><Link to="/book-service">Get a Quote</Link></Button>
-                <Button asChild size="sm" variant="whatsapp">
-                  <a href={buildWhatsAppLink(`Hi! I'm interested in ${p.name}. Please share details.`)} target="_blank" rel="noopener noreferrer">
+                <Button asChild size="sm" variant="whatsapp" aria-label={`WhatsApp us about ${p.name}`}>
+                  <a href={buildWhatsAppLink(`Hi! I'm interested in ${p.name}. Please share details.`)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp us about ${p.name}`}>
                     <MessageCircle className="w-4 h-4" />
                   </a>
                 </Button>

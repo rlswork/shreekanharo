@@ -6,10 +6,11 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 export const Route = createFileRoute("/ro-water-purifier")({
   head: () => ({
     meta: [
-      { title: `RO Water Purifier Installation, Repair & AMC Service in ${SITE.city} | Buy Kent, Aquaguard, Livpure` },
-      { name: "description", content: `Get RO water purifier installed, repaired or serviced in ${SITE.city}. Affordable AMC plans. All brands supported — Kent, Aquaguard, Livpure, HUL Pureit and more.` },
+      { title: `RO Water Purifier Installation & Repair in ${SITE.city}` },
+      { name: "description", content: `Get RO water purifier installed, repaired or serviced in ${SITE.city}. Affordable AMC plans. Kent, Aquaguard, Livpure, HUL Pureit and more.` },
       { property: "og:title", content: `RO Water Purifier Service in ${SITE.city}` },
       { property: "og:description", content: "Sales, installation, repair and AMC for all major RO purifier brands." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/ro-water-purifier" },
       { name: "keywords", content: "RO water purifier service, RO repair near me, Kent RO service, Aquaguard service, RO AMC plan" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/ro-water-purifier" }],

@@ -20,10 +20,11 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 export const Route = createFileRoute("/book-service")({
   head: () => ({
     meta: [
-      { title: `Book RO or CCTV Service Online | ${SITE.name}` },
+      { title: `Book RO or CCTV Service Online in ${SITE.city}` },
       { name: "description", content: `Book your RO water purifier or CCTV camera service online in ${SITE.city}. Instant WhatsApp confirmation. Same-day service available.` },
       { property: "og:title", content: `Book a Service | ${SITE.name}` },
       { property: "og:description", content: "Book online and get instant WhatsApp confirmation." },
+      { property: "og:url", content: "https://shreekanharo.lovable.app/book-service" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/book-service" }],
   }),
