@@ -210,10 +210,10 @@ function HomePage() {
                 <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <s.icon className="w-5 h-5" />
                 </div>
-                <span className="text-xs text-foreground/30 font-medium">{s.num}</span>
+                <span className="text-xs text-muted-foreground font-medium">{s.num}</span>
               </div>
               <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
-              <p className="text-foreground/60 mt-2 text-[14px] leading-relaxed">{s.desc}</p>
+              <p className="text-muted-foreground mt-2 text-[14px] leading-relaxed">{s.desc}</p>
               <Link to="/services" aria-label={`Learn more about ${s.title}`} className="inline-flex items-center gap-1 mt-5 text-primary text-[13px] font-medium hover:gap-2 transition-all">
                 Learn more about {s.title} <ArrowRight className="w-3.5 h-3.5" />
               </Link>
