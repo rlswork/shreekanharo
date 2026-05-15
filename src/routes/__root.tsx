@@ -47,6 +47,12 @@ export const Route = createRootRoute({
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/fb8237d4-39b0-4033-a2e2-2990dd82d8eb" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/fb8237d4-39b0-4033-a2e2-2990dd82d8eb" },
       { name: "google-site-verification", content: "bEYM7_S8z-RuBZ-JzOOUWauXLSj7EtJIAxzvtDDDnIs" },
+      { title: "Shree Kanha RO Sale and Service" },
+      { property: "og:title", content: "Shree Kanha RO Sale and Service" },
+      { name: "twitter:title", content: "Shree Kanha RO Sale and Service" },
+      { name: "description", content: "Trusted RO water purifier and CCTV camera service provider in Jaipur. Expert installation, repair, maintenance, and plumbing services with fast response." },
+      { property: "og:description", content: "Trusted RO water purifier and CCTV camera service provider in Jaipur. Expert installation, repair, maintenance, and plumbing services with fast response." },
+      { name: "twitter:description", content: "Trusted RO water purifier and CCTV camera service provider in Jaipur. Expert installation, repair, maintenance, and plumbing services with fast response." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
