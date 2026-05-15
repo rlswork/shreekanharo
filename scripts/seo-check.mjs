@@ -86,6 +86,8 @@ for (const file of walk(SRC_DIR)) {
 
   for (const m of src.matchAll(MAILTO_RE)) {
     const addr = m[1].split("?")[0];
+    // Allow dynamic refs to the canonical SITE config, e.g. mailto:${SITE.email}
+    if (/\$\{\s*SITE\.email\s*\}/.test(addr)) continue;
     if (addr && addr !== CANONICAL_EMAIL) {
       errors.push(`${rel}: mailto link uses ${addr}, expected ${CANONICAL_EMAIL}`);
     }
