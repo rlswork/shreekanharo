@@ -59,8 +59,16 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" } as never,
       { rel: "preconnect", href: "https://cdn.gpteng.co", crossOrigin: "anonymous" } as never,
+      { rel: "preconnect", href: "https://www.googletagmanager.com" },
       { rel: "dns-prefetch", href: "https://cdn.gpteng.co" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap", media: "print", ["onload" as never]: "this.media='all'" } as never,
+    ],
+    scripts: [
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-QS3H4S71PS", async: true },
+      {
+        children:
+          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QS3H4S71PS');",
+      },
     ],
   }),
   shellComponent: RootShell,
