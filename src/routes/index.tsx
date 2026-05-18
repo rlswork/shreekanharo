@@ -22,7 +22,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: heroImg },
       { name: "keywords", content: `RO water purifier service in ${SITE.city}, CCTV camera installation in ${SITE.city}, RO repair near me, CCTV installation cost, best RO purifier service, RO AMC plan` },
     ],
-    links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/" }],
+    links: [
+      { rel: "canonical", href: "https://shreekanharo.lovable.app/" },
+      { rel: "preload", as: "image", href: heroImg, fetchpriority: "high" } as never,
+    ],
     scripts: [
       {
         type: "application/ld+json",
