@@ -37,8 +37,6 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${SITE.name} – RO & CCTV Service in ${SITE.city}` },
-      { name: "description", content: `RO water purifier and CCTV camera installation, repair & service in ${SITE.city}. 7+ years experience. Same-day service.` },
       { name: "author", content: SITE.name },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE.name },
