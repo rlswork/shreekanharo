@@ -8,6 +8,7 @@ const URLS = [
   { loc: "/services", priority: "0.9", changefreq: "weekly" },
   { loc: "/ro-water-purifier", priority: "0.9", changefreq: "weekly" },
   { loc: "/cctv-camera", priority: "0.9", changefreq: "weekly" },
+  { loc: "/cctv-installation-jaipur", priority: "0.9", changefreq: "weekly" },
   { loc: "/plumbing", priority: "0.9", changefreq: "weekly" },
   { loc: "/book-service", priority: "0.8", changefreq: "monthly" },
   { loc: "/ro-service-near-me-jaipur", priority: "0.9", changefreq: "weekly" },
