@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
+import { Route as RoServiceNearMeJaipurRouteImport } from './routes/ro-service-near-me-jaipur'
 import { Route as PlumbingRouteImport } from './routes/plumbing'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CctvCameraRouteImport } from './routes/cctv-camera'
@@ -32,6 +33,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const RoWaterPurifierRoute = RoWaterPurifierRouteImport.update({
   id: '/ro-water-purifier',
   path: '/ro-water-purifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoServiceNearMeJaipurRoute = RoServiceNearMeJaipurRouteImport.update({
+  id: '/ro-service-near-me-jaipur',
+  path: '/ro-service-near-me-jaipur',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlumbingRoute = PlumbingRouteImport.update({
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/cctv-camera': typeof CctvCameraRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
+  '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/cctv-camera': typeof CctvCameraRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
+  '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/cctv-camera': typeof CctvCameraRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
+  '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/cctv-camera'
     | '/contact'
     | '/plumbing'
+    | '/ro-service-near-me-jaipur'
     | '/ro-water-purifier'
     | '/services'
     | '/sitemap.xml'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/cctv-camera'
     | '/contact'
     | '/plumbing'
+    | '/ro-service-near-me-jaipur'
     | '/ro-water-purifier'
     | '/services'
     | '/sitemap.xml'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/cctv-camera'
     | '/contact'
     | '/plumbing'
+    | '/ro-service-near-me-jaipur'
     | '/ro-water-purifier'
     | '/services'
     | '/sitemap.xml'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   CctvCameraRoute: typeof CctvCameraRoute
   ContactRoute: typeof ContactRoute
   PlumbingRoute: typeof PlumbingRoute
+  RoServiceNearMeJaipurRoute: typeof RoServiceNearMeJaipurRoute
   RoWaterPurifierRoute: typeof RoWaterPurifierRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -168,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: '/ro-water-purifier'
       fullPath: '/ro-water-purifier'
       preLoaderRoute: typeof RoWaterPurifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro-service-near-me-jaipur': {
+      id: '/ro-service-near-me-jaipur'
+      path: '/ro-service-near-me-jaipur'
+      fullPath: '/ro-service-near-me-jaipur'
+      preLoaderRoute: typeof RoServiceNearMeJaipurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plumbing': {
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   CctvCameraRoute: CctvCameraRoute,
   ContactRoute: ContactRoute,
   PlumbingRoute: PlumbingRoute,
+  RoServiceNearMeJaipurRoute: RoServiceNearMeJaipurRoute,
   RoWaterPurifierRoute: RoWaterPurifierRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
