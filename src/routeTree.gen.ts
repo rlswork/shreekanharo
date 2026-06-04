@@ -15,6 +15,7 @@ import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
 import { Route as RoServiceNearMeJaipurRouteImport } from './routes/ro-service-near-me-jaipur'
 import { Route as PlumbingRouteImport } from './routes/plumbing'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CctvInstallationJaipurRouteImport } from './routes/cctv-installation-jaipur'
 import { Route as CctvCameraRouteImport } from './routes/cctv-camera'
 import { Route as BookServiceRouteImport } from './routes/book-service'
 import { Route as AboutRouteImport } from './routes/about'
@@ -50,6 +51,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CctvInstallationJaipurRoute = CctvInstallationJaipurRouteImport.update({
+  id: '/cctv-installation-jaipur',
+  path: '/cctv-installation-jaipur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CctvCameraRoute = CctvCameraRouteImport.update({
   id: '/cctv-camera',
   path: '/cctv-camera',
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/book-service': typeof BookServiceRoute
   '/cctv-camera': typeof CctvCameraRoute
+  '/cctv-installation-jaipur': typeof CctvInstallationJaipurRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
   '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/book-service': typeof BookServiceRoute
   '/cctv-camera': typeof CctvCameraRoute
+  '/cctv-installation-jaipur': typeof CctvInstallationJaipurRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
   '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/book-service': typeof BookServiceRoute
   '/cctv-camera': typeof CctvCameraRoute
+  '/cctv-installation-jaipur': typeof CctvInstallationJaipurRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
   '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/book-service'
     | '/cctv-camera'
+    | '/cctv-installation-jaipur'
     | '/contact'
     | '/plumbing'
     | '/ro-service-near-me-jaipur'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/book-service'
     | '/cctv-camera'
+    | '/cctv-installation-jaipur'
     | '/contact'
     | '/plumbing'
     | '/ro-service-near-me-jaipur'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/book-service'
     | '/cctv-camera'
+    | '/cctv-installation-jaipur'
     | '/contact'
     | '/plumbing'
     | '/ro-service-near-me-jaipur'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BookServiceRoute: typeof BookServiceRoute
   CctvCameraRoute: typeof CctvCameraRoute
+  CctvInstallationJaipurRoute: typeof CctvInstallationJaipurRoute
   ContactRoute: typeof ContactRoute
   PlumbingRoute: typeof PlumbingRoute
   RoServiceNearMeJaipurRoute: typeof RoServiceNearMeJaipurRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cctv-installation-jaipur': {
+      id: '/cctv-installation-jaipur'
+      path: '/cctv-installation-jaipur'
+      fullPath: '/cctv-installation-jaipur'
+      preLoaderRoute: typeof CctvInstallationJaipurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cctv-camera': {
       id: '/cctv-camera'
       path: '/cctv-camera'
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BookServiceRoute: BookServiceRoute,
   CctvCameraRoute: CctvCameraRoute,
+  CctvInstallationJaipurRoute: CctvInstallationJaipurRoute,
   ContactRoute: ContactRoute,
   PlumbingRoute: PlumbingRoute,
   RoServiceNearMeJaipurRoute: RoServiceNearMeJaipurRoute,
@@ -250,3 +271,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
