@@ -34,6 +34,14 @@ const DESCRIPTION =
   "Looking for RO service near you in Jaipur? Book same-day RO repair, filter change, installation & AMC. All brands — Kent, Aquaguard, Pureit, Livpure. Call now.";
 const URL = "https://shreekanharo.lovable.app/ro-service-near-me-jaipur";
 
+const FAQS = [
+  { q: "How quickly can you reach me?", a: "For most areas in Jaipur our technicians reach within 60–90 minutes. For outskirts (Sirsi Road, outer Ajmer Road) it may take up to 2 hours." },
+  { q: "Do you service all RO brands?", a: "Yes — Kent, Aquaguard, Pureit, Livpure, Blue Star, AO Smith, Havells and unbranded/local RO systems. We carry universal filters and brand-specific membranes." },
+  { q: "How much does RO service cost in Jaipur?", a: "General service starts at ₹399. Filter change packages start at ₹799. Membrane change ₹1,200–₹1,800 depending on brand. We share an exact quote on call before sending the technician." },
+  { q: "Do you offer AMC (Annual Maintenance)?", a: "Yes. Our AMC covers 3 services in the year, all labour, and discounts on spares. Plans start at ₹1,499/year." },
+  { q: "Is there a visit charge if I don't get the service done?", a: "A nominal ₹150 visit charge applies only if you choose not to proceed. If you book any service, the visit is free." },
+];
+
 export const Route = createFileRoute("/ro-service-near-me-jaipur")({
   head: () => ({
     meta: [
@@ -71,6 +79,18 @@ export const Route = createFileRoute("/ro-service-near-me-jaipur")({
             ratingValue: "4.9",
             reviewCount: "350",
           },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }),
       },
     ],

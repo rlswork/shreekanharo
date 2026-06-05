@@ -29,10 +29,19 @@ import {
 } from "@/components/ui/select";
 import { SITE, buildWhatsAppLink } from "@/lib/site";
 
-const TITLE = "CCTV Installation in Jaipur | Same-Day CCTV Camera Setup & Repair";
+const TITLE = "CCTV Installation in Jaipur | Same-Day Setup & Repair";
 const DESCRIPTION =
-  "CCTV camera installation in Jaipur — Hikvision, CP Plus, Dahua. Free site survey, same-day setup for homes, shops & offices. HD/4K cameras, DVR/NVR, mobile view. Book now.";
+  "CCTV installation in Jaipur — Hikvision, CP Plus, Dahua. Free site survey, same-day setup. HD/4K cameras, DVR/NVR, mobile view. Book now.";
 const URL = "https://shreekanharo.lovable.app/cctv-installation-jaipur";
+
+const FAQS = [
+  { q: "How much does CCTV installation cost in Jaipur?", a: "A complete 2-camera HD setup with DVR & 500GB storage starts at ₹8,999 (all inclusive). A 4-camera home package starts at ₹15,999. We share an exact quote after a free site survey." },
+  { q: "Which brand of CCTV is best — Hikvision, CP Plus or Dahua?", a: "All three are reliable. Hikvision and Dahua have stronger image quality at the higher end (4MP/4K). CP Plus offers excellent value for budget HD setups. We recommend based on your location, lighting, and budget." },
+  { q: "Can I view the cameras on my mobile phone?", a: "Yes — every installation includes mobile app setup (Hik-Connect, gCMOB, iVMS) so you can view live and recorded footage from anywhere. Cloud backup is also available." },
+  { q: "Do you provide a warranty?", a: "Yes. All cameras and DVR/NVR carry the manufacturer's 1–2 year warranty. We also offer service warranty on installation and free first-year support on most packages." },
+  { q: "How long does installation take?", a: "A 2–4 camera setup is usually completed the same day (3–5 hours). Larger 8+ camera commercial setups may take 1–2 days." },
+  { q: "Do you do CCTV repair for existing systems?", a: "Yes — we repair all brands and models, including DVR/NVR issues, camera replacement, hard disk recovery, and mobile-view reconfiguration." },
+];
 
 export const Route = createFileRoute("/cctv-installation-jaipur")({
   head: () => ({
@@ -71,6 +80,18 @@ export const Route = createFileRoute("/cctv-installation-jaipur")({
             ratingValue: "4.9",
             reviewCount: "280",
           },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
         }),
       },
     ],
