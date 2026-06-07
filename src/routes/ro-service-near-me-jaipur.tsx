@@ -31,7 +31,7 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 
 const TITLE = "RO Service Near Me in Jaipur | Same-Day RO Repair & AMC";
 const DESCRIPTION =
-  "Looking for RO service near you in Jaipur? Book same-day RO repair, filter change, installation & AMC. All brands — Kent, Aquaguard, Pureit, Livpure. Call now.";
+  "Same-day RO service near you in Jaipur — repair, filter change, installation & AMC. All brands: Kent, Aquaguard, Pureit, Livpure.";
 const URL = "https://shreekanharo.lovable.app/ro-service-near-me-jaipur";
 
 const FAQS = [
