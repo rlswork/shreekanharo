@@ -13,6 +13,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
 import { Route as RoServiceNearMeJaipurRouteImport } from './routes/ro-service-near-me-jaipur'
+import { Route as RoMaintenanceGuideRouteImport } from './routes/ro-maintenance-guide'
 import { Route as PlumbingRouteImport } from './routes/plumbing'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CctvInstallationJaipurRouteImport } from './routes/cctv-installation-jaipur'
@@ -39,6 +40,11 @@ const RoWaterPurifierRoute = RoWaterPurifierRouteImport.update({
 const RoServiceNearMeJaipurRoute = RoServiceNearMeJaipurRouteImport.update({
   id: '/ro-service-near-me-jaipur',
   path: '/ro-service-near-me-jaipur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoMaintenanceGuideRoute = RoMaintenanceGuideRouteImport.update({
+  id: '/ro-maintenance-guide',
+  path: '/ro-maintenance-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlumbingRoute = PlumbingRouteImport.update({
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/cctv-installation-jaipur': typeof CctvInstallationJaipurRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
+  '/ro-maintenance-guide': typeof RoMaintenanceGuideRoute
   '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/cctv-installation-jaipur': typeof CctvInstallationJaipurRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
+  '/ro-maintenance-guide': typeof RoMaintenanceGuideRoute
   '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/cctv-installation-jaipur': typeof CctvInstallationJaipurRoute
   '/contact': typeof ContactRoute
   '/plumbing': typeof PlumbingRoute
+  '/ro-maintenance-guide': typeof RoMaintenanceGuideRoute
   '/ro-service-near-me-jaipur': typeof RoServiceNearMeJaipurRoute
   '/ro-water-purifier': typeof RoWaterPurifierRoute
   '/services': typeof ServicesRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/cctv-installation-jaipur'
     | '/contact'
     | '/plumbing'
+    | '/ro-maintenance-guide'
     | '/ro-service-near-me-jaipur'
     | '/ro-water-purifier'
     | '/services'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/cctv-installation-jaipur'
     | '/contact'
     | '/plumbing'
+    | '/ro-maintenance-guide'
     | '/ro-service-near-me-jaipur'
     | '/ro-water-purifier'
     | '/services'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/cctv-installation-jaipur'
     | '/contact'
     | '/plumbing'
+    | '/ro-maintenance-guide'
     | '/ro-service-near-me-jaipur'
     | '/ro-water-purifier'
     | '/services'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   CctvInstallationJaipurRoute: typeof CctvInstallationJaipurRoute
   ContactRoute: typeof ContactRoute
   PlumbingRoute: typeof PlumbingRoute
+  RoMaintenanceGuideRoute: typeof RoMaintenanceGuideRoute
   RoServiceNearMeJaipurRoute: typeof RoServiceNearMeJaipurRoute
   RoWaterPurifierRoute: typeof RoWaterPurifierRoute
   ServicesRoute: typeof ServicesRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/ro-service-near-me-jaipur'
       fullPath: '/ro-service-near-me-jaipur'
       preLoaderRoute: typeof RoServiceNearMeJaipurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro-maintenance-guide': {
+      id: '/ro-maintenance-guide'
+      path: '/ro-maintenance-guide'
+      fullPath: '/ro-maintenance-guide'
+      preLoaderRoute: typeof RoMaintenanceGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plumbing': {
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   CctvInstallationJaipurRoute: CctvInstallationJaipurRoute,
   ContactRoute: ContactRoute,
   PlumbingRoute: PlumbingRoute,
+  RoMaintenanceGuideRoute: RoMaintenanceGuideRoute,
   RoServiceNearMeJaipurRoute: RoServiceNearMeJaipurRoute,
   RoWaterPurifierRoute: RoWaterPurifierRoute,
   ServicesRoute: ServicesRoute,
