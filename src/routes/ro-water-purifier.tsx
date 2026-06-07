@@ -14,6 +14,45 @@ export const Route = createFileRoute("/ro-water-purifier")({
       { name: "keywords", content: "RO water purifier service, RO repair near me, Kent RO service, Aquaguard service, RO AMC plan" },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/ro-water-purifier" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: `RO Water Purifier Installation, Repair & AMC in ${SITE.city}`,
+          serviceType: ["RO Installation", "RO Repair", "Filter Change", "RO AMC"],
+          description: `Sales, installation, repair and AMC for Kent, Aquaguard, Livpure, HUL Pureit, AO Smith and Havells RO water purifiers in ${SITE.city}.`,
+          areaServed: SITE.city,
+          brand: ["Kent", "Aquaguard", "Livpure", "HUL Pureit", "AO Smith", "Havells"],
+          provider: {
+            "@type": "LocalBusiness",
+            name: SITE.name,
+            telephone: SITE.phone,
+            email: SITE.email,
+            address: { "@type": "PostalAddress", streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: "IN" },
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: products.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Product",
+              name: p.name,
+              brand: { "@type": "Brand", name: p.name.split(" ")[0] },
+              description: p.spec,
+              category: "RO Water Purifier",
+            },
+          })),
+        }),
+      },
+    ],
   }),
   component: ROPage,
 });

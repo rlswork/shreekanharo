@@ -67,6 +67,15 @@ export const Route = createRootRoute({
         children:
           "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QS3H4S71PS');",
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE.name,
+          url: "https://shreekanharo.lovable.app/",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
