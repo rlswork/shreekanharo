@@ -48,9 +48,9 @@ export const Route = createRootRoute({
       { title: "Shree Kanha RO Sale and Service | RO & CCTV Jaipur" },
       { property: "og:title", content: "Shree Kanha RO Sale and Service | RO & CCTV Jaipur" },
       { name: "twitter:title", content: "Shree Kanha RO Sale and Service | RO & CCTV Jaipur" },
-      { name: "description", content: "Shree Kanha RO Sale and Service provides RO repair, CCTV installation, plumbing and AMC services in Jaipur with fast response, genuine parts and expert support." },
-      { property: "og:description", content: "Shree Kanha RO Sale and Service provides RO repair, CCTV installation, plumbing and AMC services in Jaipur with fast response, genuine parts and expert support." },
-      { name: "twitter:description", content: "Shree Kanha RO Sale and Service provides RO repair, CCTV installation, plumbing and AMC services in Jaipur with fast response, genuine parts and expert support." },
+      { name: "description", content: "RO repair, CCTV installation, plumbing & AMC services in Jaipur — fast response, genuine parts and expert support." },
+      { property: "og:description", content: "RO repair, CCTV installation, plumbing & AMC services in Jaipur — fast response, genuine parts and expert support." },
+      { name: "twitter:description", content: "RO repair, CCTV installation, plumbing & AMC services in Jaipur — fast response, genuine parts and expert support." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
