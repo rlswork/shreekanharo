@@ -17,6 +17,26 @@ export const Route = createFileRoute("/plumbing")({
       { name: "keywords", content: `plumber in ${SITE.city}, geyser installation ${SITE.city}, geyser repair near me, pipe leakage repair, bathroom fittings, water tank cleaning ${SITE.city}` },
     ],
     links: [{ rel: "canonical", href: "https://shreekanharo.lovable.app/plumbing" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: `Plumber & Geyser Service in ${SITE.city}`,
+          serviceType: ["Plumbing Repair", "Geyser Installation", "Geyser Repair", "Bathroom Fittings", "Drain Cleaning", "Water Tank Cleaning"],
+          description: `Expert plumbing services in ${SITE.city} — geyser installation & repair, tap and pipe leakage fix, bathroom fittings, drain cleaning and water tank cleaning.`,
+          areaServed: SITE.city,
+          provider: {
+            "@type": "LocalBusiness",
+            name: SITE.name,
+            telephone: SITE.phone,
+            email: SITE.email,
+            address: { "@type": "PostalAddress", streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: "IN" },
+          },
+        }),
+      },
+    ],
   }),
   component: PlumbingPage,
 });
