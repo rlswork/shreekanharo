@@ -76,7 +76,7 @@ const FAQS = [
 export const Route = createFileRoute("/ro-maintenance-guide")({
   head: () => ({
     meta: [
-      { title: TITLE },
+      { title: "RO Water Purifier Maintenance: When to Change Your Filters" },
       { name: "description", content: DESCRIPTION },
       { name: "keywords", content: "RO filter change schedule, water purifier maintenance tips, RO membrane life, Kent filter change, Aquaguard service schedule, RO maintenance guide Jaipur" },
       { property: "og:title", content: TITLE },
