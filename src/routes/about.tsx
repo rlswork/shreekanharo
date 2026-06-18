@@ -26,7 +26,7 @@ const stats = [
 
 function AboutPage() {
   return (
-    <div className="pt-24">
+    <div className="pt-20">
       <section className="container mx-auto px-4 py-16 text-center max-w-4xl">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
           About <span className="text-gradient">{SITE.name}</span>
@@ -50,7 +50,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 pb-20 grid md:grid-cols-2 gap-10">
+      <section className="container mx-auto px-4 pb-14 grid md:grid-cols-2 gap-10">
         <div className="glass-card rounded-2xl p-8">
           <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
           <p className="text-muted-foreground">
@@ -67,7 +67,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 pb-20 text-center">
+      <section className="container mx-auto px-4 pb-14 text-center">
         <Button asChild size="lg" variant="hero">
           <Link to="/book-service">Book a Service Now</Link>
         </Button>

@@ -120,7 +120,7 @@ export const Route = createFileRoute("/ro-maintenance-guide")({
 
 function GuidePage() {
   return (
-    <div className="pt-20 pb-24">
+    <div className="pt-20 pb-16">
       {/* Hero */}
       <section className="max-w-4xl mx-auto px-5 pt-10 pb-12">
         <p className="text-xs uppercase tracking-widest text-primary/80 mb-3">RO Maintenance Guide</p>

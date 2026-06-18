@@ -21,7 +21,8 @@ const buttonVariants = cva(
           "bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-[1px] shadow-[0_10px_40px_-10px_var(--primary)]",
         heroOutline:
           "border border-white/20 bg-white/5 text-foreground hover:bg-white/10 hover:border-white/40 backdrop-blur",
-        whatsapp: "bg-whatsapp text-whatsapp-foreground hover:opacity-95 shadow-[0_10px_30px_-10px_var(--whatsapp)]",
+        whatsapp:
+          "relative bg-[linear-gradient(135deg,#25D366_0%,#128C7E_100%)] text-white border border-[#25D366]/40 shadow-[0_0_0_1px_rgba(37,211,102,0.25),0_8px_24px_-6px_rgba(37,211,102,0.55),0_0_36px_-6px_rgba(37,211,102,0.45)] hover:-translate-y-[1px] hover:shadow-[0_0_0_1px_rgba(37,211,102,0.45),0_14px_36px_-8px_rgba(37,211,102,0.75),0_0_60px_-6px_rgba(37,211,102,0.6)] hover:brightness-[1.05] active:translate-y-0",
       },
       size: {
         default: "h-10 px-5 py-2",

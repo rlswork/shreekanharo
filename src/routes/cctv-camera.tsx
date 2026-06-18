@@ -36,7 +36,7 @@ const services = [
 
 function CCTVPage() {
   return (
-    <div className="pt-24">
+    <div className="pt-20">
       <section className="container mx-auto px-4 py-16 text-center">
         <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-4">
           CCTV SECURITY CAMERAS
@@ -74,7 +74,7 @@ function CCTVPage() {
         </div>
       </section>
 
-      <section className="container mx-auto px-4 pb-20">
+      <section className="container mx-auto px-4 pb-14">
         <h2 className="text-3xl font-bold mb-2">CCTV Services</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
           {services.map((s) => (

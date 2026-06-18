@@ -27,7 +27,7 @@ function ContactPage() {
     { icon: Instagram, label: "Instagram", value: `@${SITE.instagram}`, href: SITE.instagramUrl },
   ];
   return (
-    <div className="pt-24">
+    <div className="pt-20">
       <section className="container mx-auto px-4 py-16 text-center">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
           Contact <span className="text-gradient">RO &amp; CCTV Service</span> in {SITE.city}
@@ -37,7 +37,7 @@ function ContactPage() {
         </p>
       </section>
 
-      <section className="container mx-auto px-4 pb-20">
+      <section className="container mx-auto px-4 pb-14">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
           {items.map((i) => {
             const content = (

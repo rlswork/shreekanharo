@@ -31,7 +31,7 @@ const services = [
 
 function ServicesPage() {
   return (
-    <div className="pt-24">
+    <div className="pt-20">
       <section className="container mx-auto px-4 py-16 text-center">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
           RO, CCTV &amp; <span className="text-gradient">Plumbing Services</span> in {SITE.city}
@@ -41,7 +41,7 @@ function ServicesPage() {
         </p>
       </section>
 
-      <section className="container mx-auto px-4 pb-20">
+      <section className="container mx-auto px-4 pb-14">
         <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-center mb-8">
           What we offer
         </h2>
