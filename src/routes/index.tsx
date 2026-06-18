@@ -138,7 +138,7 @@ function HomePage() {
             <Button asChild variant="hero" size="lg">
               <Link to="/book-service">Book Service <ArrowRight className="w-4 h-4" /></Link>
             </Button>
-            <Button asChild variant="heroOutline" size="lg">
+            <Button asChild variant="whatsapp" size="lg">
               <a href={buildWhatsAppLink("Hi! I need help with RO/CCTV service.")} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-4 h-4" /> WhatsApp Now
               </a>
