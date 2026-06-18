@@ -174,7 +174,7 @@ function ROServiceNearMePage() {
   ];
 
   return (
-    <div className="pt-24 pb-20">
+    <div className="pt-20 pb-14">
       {/* HERO */}
       <section className="container mx-auto px-4 max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-10 items-start">

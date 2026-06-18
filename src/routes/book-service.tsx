@@ -103,7 +103,7 @@ function BookServicePage() {
   const errors = form.formState.errors;
 
   return (
-    <div className="pt-24 pb-20">
+    <div className="pt-20 pb-14">
       <section className="container mx-auto px-4 max-w-3xl">
         <div className="text-center mb-10">
           <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-4">

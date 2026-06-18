@@ -61,9 +61,9 @@ const features = [
 
 function PlumbingPage() {
   return (
-    <div className="pt-24">
+    <div className="pt-20">
       {/* HERO */}
-      <section className="relative overflow-hidden py-16 md:py-24" style={{ background: "var(--gradient-hero)" }}>
+      <section className="relative overflow-hidden py-16 md:py-16" style={{ background: "var(--gradient-hero)" }}>
         <div className="absolute inset-0 grid-bg opacity-30" />
         <div className="container mx-auto px-4 relative text-center max-w-3xl">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-5">
@@ -93,7 +93,7 @@ function PlumbingPage() {
       </section>
 
       {/* SERVICES GRID */}
-      <section className="container mx-auto px-4 py-20">
+      <section className="container mx-auto px-4 py-14">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-4xl md:text-5xl font-bold">All <span className="text-gradient">Plumbing Works</span> Covered</h2>
           <p className="mt-4 text-muted-foreground">
@@ -117,7 +117,7 @@ function PlumbingPage() {
       </section>
 
       {/* WHY US */}
-      <section className="container mx-auto px-4 pb-20">
+      <section className="container mx-auto px-4 pb-14">
         <div className="glass-card rounded-3xl p-8 md:p-12">
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
