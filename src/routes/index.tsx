@@ -8,7 +8,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SITE, buildWhatsAppLink } from "@/lib/site";
 import { useReveal } from "@/hooks/use-reveal";
-import heroImg from "@/assets/hero-split.jpg";
+import heroAsset from "@/assets/hero-split.png.asset.json";
+const heroImg = heroAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
