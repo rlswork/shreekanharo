@@ -5,13 +5,13 @@ import { SITE } from "@/lib/site";
 import logo from "@/assets/logo.jpg";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/ro-water-purifier", label: "RO" },
-  { to: "/cctv-camera", label: "CCTV" },
-  { to: "/plumbing", label: "Plumbing" },
-  { to: "/services", label: "Services" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", search: undefined as undefined | { category: "ro" | "cctv" | "plumbing" | "all" } },
+  { to: "/services", label: "RO", search: { category: "ro" as const } },
+  { to: "/services", label: "CCTV", search: { category: "cctv" as const } },
+  { to: "/services", label: "Plumbing", search: { category: "plumbing" as const } },
+  { to: "/services", label: "Services", search: { category: "all" as const } },
+  { to: "/about", label: "About", search: undefined },
+  { to: "/contact", label: "Contact", search: undefined },
 ] as const;
 
 export function Navbar() {
