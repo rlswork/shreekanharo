@@ -2,8 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Droplets, Wrench, ShieldCheck, Camera, Video, Search, Flame, PipetteIcon, Bath } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { z } from "zod";
+
+type Category = "all" | "ro" | "cctv" | "plumbing";
+
+const searchSchema = z.object({
+  category: z.enum(["all", "ro", "cctv", "plumbing"]).optional().catch("all"),
+});
 
 export const Route = createFileRoute("/services")({
+  validateSearch: searchSchema,
   head: () => ({
     meta: [
       { title: `RO, CCTV & Plumbing Services in ${SITE.city}` },
@@ -17,19 +25,31 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
-const services = [
-  { num: "01", icon: Droplets, title: "RO Installation", desc: "Professional installation of all RO purifier brands at your home or office." },
-  { num: "02", icon: Wrench, title: "RO Repair & Service", desc: "Fast and reliable repair service for all makes and models of RO water purifiers." },
-  { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
-  { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses." },
-  { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
-  { num: "06", icon: Flame, title: "Geyser Installation & Repair", desc: "Safe installation, servicing and repair of all electric and gas geysers." },
-  { num: "07", icon: PipetteIcon, title: "Plumbing Repair", desc: "Tap, pipe leakage, drain blockage and water line repairs by expert plumbers." },
-  { num: "08", icon: Bath, title: "Bathroom Fittings & Tank Cleaning", desc: "Bathroom fittings, sink installation and water tank cleaning services." },
-  { num: "09", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges." },
+const services: { num: string; icon: any; title: string; desc: string; category: Exclude<Category, "all"> | "other" }[] = [
+  { num: "01", icon: Droplets, title: "RO Installation", desc: "Professional installation of all RO purifier brands at your home or office.", category: "ro" },
+  { num: "02", icon: Wrench, title: "RO Repair & Service", desc: "Fast and reliable repair service for all makes and models of RO water purifiers.", category: "ro" },
+  { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly.", category: "ro" },
+  { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices, and warehouses.", category: "cctv" },
+  { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems.", category: "cctv" },
+  { num: "06", icon: Flame, title: "Geyser Installation & Repair", desc: "Safe installation, servicing and repair of all electric and gas geysers.", category: "plumbing" },
+  { num: "07", icon: PipetteIcon, title: "Plumbing Repair", desc: "Tap, pipe leakage, drain blockage and water line repairs by expert plumbers.", category: "plumbing" },
+  { num: "08", icon: Bath, title: "Bathroom Fittings & Tank Cleaning", desc: "Bathroom fittings, sink installation and water tank cleaning services.", category: "plumbing" },
+  { num: "09", icon: Search, title: "Free Site Survey", desc: "Book a free site inspection before installation — no hidden charges.", category: "other" },
+];
+
+const filters: { value: Category; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "ro", label: "RO" },
+  { value: "cctv", label: "CCTV" },
+  { value: "plumbing", label: "Plumbing" },
 ];
 
 function ServicesPage() {
+  const { category = "all" } = Route.useSearch();
+  const visible = services.filter((s) =>
+    category === "all" ? true : s.category === category
+  );
+
   return (
     <div className="pt-20">
       <section className="container mx-auto px-4 py-16 text-center">
@@ -42,12 +62,38 @@ function ServicesPage() {
       </section>
 
       <section className="container mx-auto px-4 pb-14">
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-center mb-8">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6">
           What we offer
         </h2>
+
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {filters.map((f) => {
+            const active = category === f.value;
+            return (
+              <Link
+                key={f.value}
+                to="/services"
+                search={{ category: f.value }}
+                replace
+                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                  active
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "border-white/10 text-foreground/70 hover:text-foreground hover:border-white/20"
+                }`}
+              >
+                {f.label}
+              </Link>
+            );
+          })}
+        </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((s) => (
-            <article key={s.num} className="glass-card rounded-2xl p-7 hover:border-primary/60 transition-all hover:-translate-y-1 group">
+          {visible.map((s) => (
+            <article
+              key={s.num}
+              style={{ animationDuration: "350ms" }}
+              className="glass-card rounded-2xl p-7 hover:border-primary/60 transition-all hover:-translate-y-1 group animate-fade-in"
+            >
               <div className="flex items-start justify-between mb-5">
                 <div className="w-12 h-12 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <s.icon className="w-6 h-6" />
