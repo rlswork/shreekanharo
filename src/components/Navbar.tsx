@@ -5,13 +5,13 @@ import { SITE } from "@/lib/site";
 import logo from "@/assets/logo.jpg";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/ro-water-purifier", label: "RO" },
-  { to: "/cctv-camera", label: "CCTV" },
-  { to: "/plumbing", label: "Plumbing" },
-  { to: "/services", label: "Services" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", search: undefined as undefined | { category: "ro" | "cctv" | "plumbing" | "all" } },
+  { to: "/services", label: "RO", search: { category: "ro" as const } },
+  { to: "/services", label: "CCTV", search: { category: "cctv" as const } },
+  { to: "/services", label: "Plumbing", search: { category: "plumbing" as const } },
+  { to: "/services", label: "Services", search: { category: "all" as const } },
+  { to: "/about", label: "About", search: undefined },
+  { to: "/contact", label: "Contact", search: undefined },
 ] as const;
 
 export function Navbar() {
@@ -46,11 +46,12 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-1">
           {links.map((l) => (
             <Link
-              key={l.to}
+              key={l.label}
               to={l.to}
+              search={l.search as any}
               className="px-3 py-1.5 text-[12.5px] font-normal text-foreground/70 hover:text-foreground rounded-full transition-colors"
               activeProps={{ className: "px-3 py-1.5 text-[12.5px] text-foreground rounded-full" }}
-              activeOptions={{ exact: true }}
+              activeOptions={{ exact: true, includeSearch: !!l.search }}
             >
               {l.label}
             </Link>
@@ -80,8 +81,9 @@ export function Navbar() {
           <nav className="max-w-6xl mx-auto flex flex-col p-4 gap-1">
             {links.map((l) => (
               <Link
-                key={l.to}
+                key={l.label}
                 to={l.to}
+                search={l.search as any}
                 onClick={() => setOpen(false)}
                 className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-white/5"
               >
