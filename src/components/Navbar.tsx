@@ -81,8 +81,9 @@ export function Navbar() {
           <nav className="max-w-6xl mx-auto flex flex-col p-4 gap-1">
             {links.map((l) => (
               <Link
-                key={l.to}
+                key={l.label}
                 to={l.to}
+                search={l.search as any}
                 onClick={() => setOpen(false)}
                 className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-white/5"
               >
