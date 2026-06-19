@@ -46,11 +46,12 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-1">
           {links.map((l) => (
             <Link
-              key={l.to}
+              key={l.label}
               to={l.to}
+              search={l.search as any}
               className="px-3 py-1.5 text-[12.5px] font-normal text-foreground/70 hover:text-foreground rounded-full transition-colors"
               activeProps={{ className: "px-3 py-1.5 text-[12.5px] text-foreground rounded-full" }}
-              activeOptions={{ exact: true }}
+              activeOptions={{ exact: true, includeSearch: !!l.search }}
             >
               {l.label}
             </Link>
