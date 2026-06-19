@@ -4,7 +4,7 @@ import {
   Award, Users, Clock, BadgeCheck, IndianRupee, Star,
   ArrowRight, MessageCircle, Flame, Pipette, Plus, Minus,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SITE, buildWhatsAppLink } from "@/lib/site";
 import { useReveal } from "@/hooks/use-reveal";
@@ -68,12 +68,72 @@ const stats = [
 ];
 
 const services = [
-  { num: "01", icon: Droplets, title: "RO Installation", desc: "Professional installation of all RO purifier brands at your home or office." },
-  { num: "02", icon: Wrench, title: "RO Repair & Service", desc: "Fast and reliable repair service for all makes and models." },
-  { num: "03", icon: ShieldCheck, title: "RO AMC Plan", desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly." },
-  { num: "04", icon: Camera, title: "CCTV Installation", desc: "Complete CCTV camera setup for homes, shops, offices and warehouses." },
-  { num: "05", icon: Video, title: "CCTV Repair & Maintenance", desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems." },
-  { num: "06", icon: Flame, title: "Geyser & Plumbing", desc: "Geyser installation, leakage repair, bathroom fittings and all plumbing work." },
+  {
+    num: "01", icon: Droplets, title: "RO Installation",
+    desc: "Professional installation of all RO purifier brands at your home or office.",
+    tagline: "Expert installation for every RO brand.",
+    points: [
+      "Wall-mounted, under-sink and countertop installations",
+      "All brands — Kent, Aquaguard, Livpure, Pureit, AO Smith and more",
+      "Pre-installation site survey and water-quality check",
+      "Tidy plumbing, leak-proof fittings and post-install demo",
+    ],
+  },
+  {
+    num: "02", icon: Wrench, title: "RO Repair & Service",
+    desc: "Fast and reliable repair service for all makes and models.",
+    tagline: "Same-day repairs by certified RO technicians.",
+    points: [
+      "Diagnosis for low water, leakage, TDS and motor issues",
+      "Genuine spares — membrane, filters, SMPS, pumps",
+      "Periodic servicing and sanitisation",
+      "Service warranty on every repair",
+    ],
+  },
+  {
+    num: "03", icon: ShieldCheck, title: "RO AMC Plan",
+    desc: "Affordable Annual Maintenance Contracts to keep your purifier running perfectly.",
+    tagline: "Worry-free water, all year round.",
+    points: [
+      "Scheduled filter changes and preventive servicing",
+      "Priority response with discounted spare parts",
+      "Covers all major RO brands and models",
+      "Flexible 6-month and 12-month plans",
+    ],
+  },
+  {
+    num: "04", icon: Camera, title: "CCTV Installation",
+    desc: "Complete CCTV camera setup for homes, shops, offices and warehouses.",
+    tagline: "End-to-end CCTV setup with mobile viewing.",
+    points: [
+      "Bullet, Dome, PTZ and IP cameras (2MP–8MP)",
+      "Hikvision, Dahua, CP Plus, Honeywell and more",
+      "DVR/NVR, hard disk, cabling and power back-up",
+      "Mobile app configuration and live remote viewing",
+    ],
+  },
+  {
+    num: "05", icon: Video, title: "CCTV Repair & Maintenance",
+    desc: "Expert repair and maintenance for all CCTV brands and DVR/NVR systems.",
+    tagline: "Keep every camera online, 24/7.",
+    points: [
+      "Camera, DVR/NVR and hard-disk troubleshooting",
+      "Cable, BNC and power supply replacement",
+      "Remote-view and app reconfiguration",
+      "AMC plans for shops, offices and societies",
+    ],
+  },
+  {
+    num: "06", icon: Flame, title: "Geyser & Plumbing",
+    desc: "Geyser installation, leakage repair, bathroom fittings and all plumbing work.",
+    tagline: "Plumbing fixes done right, the first time.",
+    points: [
+      "Geyser installation, servicing and element replacement",
+      "Leakage detection and pipe repair",
+      "Bathroom fittings — taps, showers, flush systems",
+      "Kitchen sink, drainage and overflow solutions",
+    ],
+  },
 ];
 
 const why = [
@@ -111,6 +171,15 @@ const faqs = [
 function HomePage() {
   useReveal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeService, setActiveService] = useState<string | null>(null);
+  const serviceDetailsRef = useRef<HTMLDivElement | null>(null);
+  const activeServiceData = services.find((s) => s.num === activeService) ?? null;
+
+  useEffect(() => {
+    if (activeService && serviceDetailsRef.current) {
+      serviceDetailsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [activeService]);
 
   return (
     <>
@@ -208,21 +277,96 @@ function HomePage() {
           <p className="mt-4 text-foreground/60 text-lg">Complete solutions for water purification and security surveillance.</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s) => (
-            <article key={s.num} className="reveal glass-card rounded-3xl p-7 hover:border-white/20 hover:-translate-y-1 transition-all duration-500 group">
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <s.icon className="w-5 h-5" />
+          {services.map((s) => {
+            const isActive = activeService === s.num;
+            return (
+              <article
+                key={s.num}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isActive}
+                aria-controls="service-details-panel"
+                onClick={() => setActiveService(isActive ? null : s.num)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveService(isActive ? null : s.num);
+                  }
+                }}
+                className={`reveal glass-card rounded-3xl p-7 cursor-pointer hover:-translate-y-1 transition-all duration-500 group outline-none ${
+                  isActive
+                    ? "border-primary/60 shadow-[0_0_0_1px_hsl(var(--primary)/0.45),0_20px_60px_-20px_hsl(var(--primary)/0.45)] -translate-y-1"
+                    : "hover:border-white/20"
+                }`}
+              >
+                <div className="flex items-start justify-between mb-6">
+                  <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition-colors ${
+                    isActive
+                      ? "bg-primary text-primary-foreground border-primary/40"
+                      : "bg-white/5 border-white/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  }`}>
+                    <s.icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs text-muted-foreground font-medium">{s.num}</span>
                 </div>
-                <span className="text-xs text-muted-foreground font-medium">{s.num}</span>
+                <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
+                <p className="text-muted-foreground mt-2 text-[14px] leading-relaxed">{s.desc}</p>
+                <span className="inline-flex items-center gap-1 mt-5 text-primary text-[13px] font-medium">
+                  {isActive ? "Hide details" : `Learn more about ${s.title}`}{" "}
+                  <ArrowRight className={`w-3.5 h-3.5 transition-transform ${isActive ? "rotate-90" : ""}`} />
+                </span>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Active service details panel */}
+        <div ref={serviceDetailsRef} id="service-details-panel" aria-live="polite" className="scroll-mt-24">
+          {activeServiceData && (
+            <div
+              key={activeServiceData.num}
+              className="mt-8 glass-card rounded-3xl p-7 md:p-10 border-primary/40 shadow-[0_20px_60px_-20px_hsl(var(--primary)/0.45)] animate-fade-up"
+              style={{ animationDuration: "400ms" }}
+            >
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground border border-primary/40 flex items-center justify-center">
+                    <activeServiceData.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-muted-foreground font-medium">{activeServiceData.num}</div>
+                    <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{activeServiceData.title}</h3>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setActiveService(null)}
+                  aria-label="Close service details"
+                  className="w-9 h-9 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 flex items-center justify-center text-foreground/70 transition"
+                >
+                  <Plus className="w-4 h-4 rotate-45" />
+                </button>
               </div>
-              <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
-              <p className="text-muted-foreground mt-2 text-[14px] leading-relaxed">{s.desc}</p>
-              <Link to="/services" aria-label={`Learn more about ${s.title}`} className="inline-flex items-center gap-1 mt-5 text-primary text-[13px] font-medium hover:gap-2 transition-all">
-                Learn more about {s.title} <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </article>
-          ))}
+              <p className="text-foreground/75 text-[15px] md:text-base leading-relaxed">{activeServiceData.tagline}</p>
+              <ul className="mt-5 grid md:grid-cols-2 gap-3">
+                {activeServiceData.points.map((p) => (
+                  <li key={p} className="flex items-start gap-3 text-[14px] text-foreground/80">
+                    <BadgeCheck className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-3 mt-7">
+                <Button asChild variant="hero" size="lg">
+                  <Link to="/book-service">Book this service <ArrowRight className="w-4 h-4" /></Link>
+                </Button>
+                <Button asChild variant="whatsapp" size="lg">
+                  <a href={buildWhatsAppLink(`Hi! I need help with ${activeServiceData.title}.`)} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="w-4 h-4" /> WhatsApp Now
+                  </a>
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
