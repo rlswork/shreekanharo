@@ -295,7 +295,7 @@ function HomePage() {
       </section>
 
       {/* BRANDS */}
-      <section className="py-10 md:py-14 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
+      <section className="py-10 md:py-14 border-y border-border bg-muted overflow-hidden">
         <div className="max-w-6xl mx-auto px-5 mb-6">
           <div className="text-center">
             <div className="section-eyebrow mb-3">Brands we work with</div>
@@ -305,13 +305,14 @@ function HomePage() {
         <div className="relative">
           <div className="flex gap-6 animate-marquee whitespace-nowrap">
             {[...brands, ...brands].map((b, i) => (
-              <div key={i} className="px-7 py-3.5 rounded-full border border-white/10 bg-white/[0.02] text-[14px] font-medium text-foreground/70 shrink-0">
+              <div key={i} className="px-7 py-3.5 rounded-full border border-border bg-muted/30 text-[14px] font-medium text-muted-foreground shrink-0">
                 {b}
               </div>
             ))}
           </div>
         </div>
       </section>
+
 
       {/* TESTIMONIALS */}
       <section className="max-w-6xl mx-auto px-5 py-12 md:py-16">
