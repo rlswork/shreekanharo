@@ -206,7 +206,7 @@ function HomePage() {
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10 reveal">
           <div className="section-eyebrow mb-3">What we do</div>
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Everything for a <span className="text-gradient-blue">smarter home</span>.</h2>
-          <p className="mt-4 text-foreground/60 text-lg">Complete solutions for water purification and security surveillance.</p>
+          <p className="mt-4 text-muted-foreground text-lg">Complete solutions for water purification and security surveillance.</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
