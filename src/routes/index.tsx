@@ -281,10 +281,11 @@ function HomePage() {
             <div key={s.n} className="reveal glass-card rounded-3xl p-8 relative">
               <div className="text-[11px] uppercase tracking-[0.18em] text-primary font-medium">Step {s.n}</div>
               <h3 className="font-semibold text-xl mt-3 tracking-tight">{s.title}</h3>
-              <p className="text-foreground/60 mt-2 text-[14px]">{s.desc}</p>
+              <p className="text-muted-foreground mt-2 text-[14px]">{s.desc}</p>
               {i < steps.length - 1 && (
-                <ArrowRight className="hidden md:block absolute -right-3 top-1/2 w-5 h-5 text-white/15" />
+                <ArrowRight className="hidden md:block absolute -right-3 top-1/2 w-5 h-5 text-foreground/15" />
               )}
+
             </div>
           ))}
         </div>
