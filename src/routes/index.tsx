@@ -155,7 +155,7 @@ function HomePage() {
               height={600}
               fetchPriority="high"
               decoding="async"
-              className="relative mx-auto rounded-[28px] border border-white/10 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8)] w-full max-w-5xl"
+              className="relative mx-auto rounded-[28px] border border-border shadow-[var(--shadow-hero)] w-full max-w-5xl"
             />
             {/* Floating glass cards */}
             <div className="hidden md:block absolute -left-4 top-10 glass-card rounded-2xl px-4 py-3 animate-float">
