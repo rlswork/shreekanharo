@@ -180,11 +180,12 @@ function HomePage() {
 
           {/* Scroll indicator */}
           <div className="mt-6 flex justify-center">
-            <div className="w-[22px] h-[34px] rounded-full border border-white/15 flex items-start justify-center p-1.5">
-              <div className="w-[3px] h-2 rounded-full bg-foreground/60 animate-float" />
+            <div className="w-[22px] h-[34px] rounded-full border border-border flex items-start justify-center p-1.5">
+              <div className="w-[3px] h-2 rounded-full bg-muted-foreground animate-float" />
             </div>
           </div>
         </div>
+
 
         {/* Stats */}
         <div className="max-w-5xl mx-auto px-5 mt-10 md:mt-12 reveal">
