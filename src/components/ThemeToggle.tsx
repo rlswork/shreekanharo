@@ -2,9 +2,9 @@ import { Sun, Moon, Monitor } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 
 const cycle: Record<"light" | "dark" | "system", "light" | "dark" | "system"> = {
-  light: "dark",
-  dark: "system",
-  system: "light",
+  light: "system",
+  dark: "light",
+  system: "dark",
 };
 
 const icons = {
@@ -14,10 +14,11 @@ const icons = {
 };
 
 const labels = {
-  light: "Switch to dark mode",
-  dark: "Switch to system theme",
-  system: "Switch to light mode",
+  light: "Switch to system theme",
+  dark: "Switch to light mode",
+  system: "Switch to dark mode",
 };
+
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
