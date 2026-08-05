@@ -374,11 +374,12 @@ function HomePage() {
 
       {/* CTA */}
       <section className="max-w-6xl mx-auto px-5 pt-8 pb-12 md:pt-10 md:pb-16">
-        <div className="relative overflow-hidden rounded-[32px] p-8 md:p-14 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
+        <div className="relative overflow-hidden rounded-[32px] p-8 md:p-14 text-center border border-border" style={{ background: "var(--gradient-hero)" }}>
           <div className="absolute inset-0 grid-bg opacity-40" />
           <div className="relative reveal">
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-gradient">Ready when you are.</h2>
-            <p className="mt-4 text-foreground/65 max-w-xl mx-auto text-lg">
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-lg">
+
               Same-day service. Genuine products. Transparent pricing.
             </p>
             <div className="flex flex-wrap gap-3 justify-center mt-7">
