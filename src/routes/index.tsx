@@ -327,7 +327,7 @@ function HomePage() {
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
               </div>
               <p className="text-foreground/85 text-[15px] leading-relaxed">"{r.text}"</p>
-              <div className="mt-6 pt-5 border-t border-white/5">
+              <div className="mt-6 pt-5 border-t border-border">
                 <div className="font-medium text-sm">{r.name}</div>
                 <div className="text-[12px] text-muted-foreground">{r.city}</div>
               </div>
@@ -342,7 +342,8 @@ function HomePage() {
           <div className="section-eyebrow mb-3">Frequently asked</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Answers, <span className="text-gradient-blue">simply put</span>.</h2>
         </div>
-        <div className="divide-y divide-white/5 border-y border-white/5">
+        <div className="divide-y divide-border border-y border-border">
+
           {faqs.map((f, i) => {
             const open = openFaq === i;
             return (
