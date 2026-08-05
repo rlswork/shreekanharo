@@ -81,7 +81,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden glass-nav border-t border-white/5 animate-fade-in">
+        <div className="lg:hidden glass-nav border-t border-border animate-fade-in">
           <nav className="max-w-6xl mx-auto flex flex-col p-4 gap-1">
             {links.map((l) => (
               <Link
