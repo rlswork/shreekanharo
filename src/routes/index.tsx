@@ -120,7 +120,7 @@ function HomePage() {
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-primary/10 blur-3xl animate-float" />
 
         <div className="relative max-w-6xl mx-auto px-5 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-foreground/70 mb-5 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-[11px] font-medium text-muted-foreground mb-5 animate-fade-in">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             Trusted in {SITE.city} for 7+ years
           </div>
