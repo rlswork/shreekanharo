@@ -87,8 +87,9 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body>
@@ -101,18 +102,21 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-      <Suspense fallback={null}>
-        <FloatingWhatsApp />
-        <BackToTop />
-        <CookieBanner />
-        <Toaster />
-      </Suspense>
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+        <Suspense fallback={null}>
+          <FloatingWhatsApp />
+          <BackToTop />
+          <CookieBanner />
+          <Toaster />
+        </Suspense>
+      </div>
+    </ThemeProvider>
   );
 }
+
