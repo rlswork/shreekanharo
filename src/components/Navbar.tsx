@@ -61,6 +61,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
+          <ThemeToggle />
           <Link
             to="/book-service"
             className="text-[12.5px] font-medium text-primary hover:text-primary/80 px-3 py-1.5 transition-colors"
@@ -68,6 +69,7 @@ export function Navbar() {
             Book Service →
           </Link>
         </div>
+
 
         <button
           className="lg:hidden p-2 text-foreground"
