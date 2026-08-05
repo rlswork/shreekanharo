@@ -130,7 +130,7 @@ function HomePage() {
             <span className="text-gradient-blue">in {SITE.city}.</span>
           </h1>
 
-          <p className="mt-5 text-lg md:text-xl text-foreground/65 max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>
+          <p className="mt-5 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>
             Advanced RO purification and intelligent CCTV solutions designed for modern homes and businesses.
           </p>
 
