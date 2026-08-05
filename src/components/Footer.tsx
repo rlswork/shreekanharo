@@ -4,7 +4,7 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-[oklch(0.10_0_0)] mt-8">
+    <footer className="border-t border-border bg-muted mt-8">
       <div className="max-w-6xl mx-auto px-5 py-12 md:py-14 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-3">
           <Link to="/" className="text-base font-semibold tracking-tight">
@@ -25,7 +25,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Quick Links</h3>
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-4">Quick Links</h3>
           <ul className="space-y-2.5 text-[13px] text-muted-foreground">
             <li><Link to="/about" className="hover:text-foreground transition">About</Link></li>
             <li><Link to="/contact" className="hover:text-foreground transition">Contact</Link></li>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-3">
-          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Services</h3>
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-4">Services</h3>
           <ul className="space-y-2.5 text-[13px] text-muted-foreground">
             <li><Link to="/ro-water-purifier" className="hover:text-foreground transition">RO Installation</Link></li>
             <li><Link to="/ro-water-purifier" className="hover:text-foreground transition">RO Repair & Service</Link></li>
@@ -53,7 +53,7 @@ export function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <h3 className="text-[11px] uppercase tracking-[0.18em] text-foreground/60 mb-4">Get in touch</h3>
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-4">Get in touch</h3>
           <ul className="space-y-3 text-[13px] text-muted-foreground">
             <li className="flex items-start gap-2.5">
               <Phone className="w-4 h-4 mt-0.5 text-foreground/70" />
@@ -75,7 +75,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/5">
+      <div className="border-t border-border">
         <div className="max-w-6xl mx-auto px-5 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[12px] text-muted-foreground">
           <div>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
           <div className="flex gap-5">
@@ -86,5 +86,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+
   );
 }

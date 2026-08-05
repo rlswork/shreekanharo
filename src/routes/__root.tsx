@@ -3,7 +3,9 @@ import { lazy, Suspense } from "react";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ThemeProvider, themeScript } from "@/components/ThemeProvider";
 import { SITE } from "@/lib/site";
+
 
 const FloatingWhatsApp = lazy(() => import("@/components/FloatingWhatsApp").then(m => ({ default: m.FloatingWhatsApp })));
 const BackToTop = lazy(() => import("@/components/BackToTop").then(m => ({ default: m.BackToTop })));
@@ -85,8 +87,9 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body>
@@ -99,18 +102,21 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-      <Suspense fallback={null}>
-        <FloatingWhatsApp />
-        <BackToTop />
-        <CookieBanner />
-        <Toaster />
-      </Suspense>
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+        <Suspense fallback={null}>
+          <FloatingWhatsApp />
+          <BackToTop />
+          <CookieBanner />
+          <Toaster />
+        </Suspense>
+      </div>
+    </ThemeProvider>
   );
 }
+

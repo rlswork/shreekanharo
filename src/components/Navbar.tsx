@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import logo from "@/assets/logo.jpg";
+
 
 const links = [
   { to: "/", label: "Home", search: undefined as undefined | { category: "ro" | "cctv" | "plumbing" | "all" } },
@@ -28,7 +30,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "glass-nav border-b border-white/5" : "bg-transparent"
+        scrolled ? "glass-nav border-b border-border" : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 h-12 md:h-14">
@@ -59,6 +61,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
+          <ThemeToggle />
           <Link
             to="/book-service"
             className="text-[12.5px] font-medium text-primary hover:text-primary/80 px-3 py-1.5 transition-colors"
@@ -66,6 +69,7 @@ export function Navbar() {
             Book Service →
           </Link>
         </div>
+
 
         <button
           className="lg:hidden p-2 text-foreground"
@@ -77,7 +81,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden glass-nav border-t border-white/5 animate-fade-in">
+        <div className="lg:hidden glass-nav border-t border-border animate-fade-in">
           <nav className="max-w-6xl mx-auto flex flex-col p-4 gap-1">
             {links.map((l) => (
               <Link
@@ -85,11 +89,15 @@ export function Navbar() {
                 to={l.to}
                 search={l.search as any}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-white/5"
+                className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-muted"
               >
                 {l.label}
               </Link>
             ))}
+            <div className="flex items-center justify-between px-4 py-3">
+              <span className="text-[15px] font-medium text-foreground/85">Appearance</span>
+              <ThemeToggle />
+            </div>
             <Link
               to="/book-service"
               onClick={() => setOpen(false)}
@@ -100,6 +108,7 @@ export function Navbar() {
           </nav>
         </div>
       )}
+
     </header>
   );
 }

@@ -120,7 +120,7 @@ function HomePage() {
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[60rem] h-[60rem] rounded-full bg-primary/10 blur-3xl animate-float" />
 
         <div className="relative max-w-6xl mx-auto px-5 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-foreground/70 mb-5 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-[11px] font-medium text-muted-foreground mb-5 animate-fade-in">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             Trusted in {SITE.city} for 7+ years
           </div>
@@ -130,7 +130,7 @@ function HomePage() {
             <span className="text-gradient-blue">in {SITE.city}.</span>
           </h1>
 
-          <p className="mt-5 text-lg md:text-xl text-foreground/65 max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>
+          <p className="mt-5 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>
             Advanced RO purification and intelligent CCTV solutions designed for modern homes and businesses.
           </p>
 
@@ -155,7 +155,7 @@ function HomePage() {
               height={600}
               fetchPriority="high"
               decoding="async"
-              className="relative mx-auto rounded-[28px] border border-white/10 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8)] w-full max-w-5xl"
+              className="relative mx-auto rounded-[28px] border border-border shadow-[var(--shadow-hero)] w-full max-w-5xl"
             />
             {/* Floating glass cards */}
             <div className="hidden md:block absolute -left-4 top-10 glass-card rounded-2xl px-4 py-3 animate-float">
@@ -180,18 +180,19 @@ function HomePage() {
 
           {/* Scroll indicator */}
           <div className="mt-6 flex justify-center">
-            <div className="w-[22px] h-[34px] rounded-full border border-white/15 flex items-start justify-center p-1.5">
-              <div className="w-[3px] h-2 rounded-full bg-foreground/60 animate-float" />
+            <div className="w-[22px] h-[34px] rounded-full border border-border flex items-start justify-center p-1.5">
+              <div className="w-[3px] h-2 rounded-full bg-muted-foreground animate-float" />
             </div>
           </div>
         </div>
+
 
         {/* Stats */}
         <div className="max-w-5xl mx-auto px-5 mt-10 md:mt-12 reveal">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
               <div key={s.label} className="glass-card rounded-2xl p-5 text-center">
-                <s.icon className="w-4 h-4 text-foreground/60 mx-auto mb-2" />
+                <s.icon className="w-4 h-4 text-muted-foreground mx-auto mb-2" />
                 <div className="text-2xl md:text-3xl font-semibold tracking-tight">{s.value}</div>
                 <div className="text-[12px] text-muted-foreground mt-1">{s.label}</div>
               </div>
@@ -205,13 +206,13 @@ function HomePage() {
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10 reveal">
           <div className="section-eyebrow mb-3">What we do</div>
           <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">Everything for a <span className="text-gradient-blue">smarter home</span>.</h2>
-          <p className="mt-4 text-foreground/60 text-lg">Complete solutions for water purification and security surveillance.</p>
+          <p className="mt-4 text-muted-foreground text-lg">Complete solutions for water purification and security surveillance.</p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
-            <article key={s.num} className="reveal glass-card rounded-3xl p-7 hover:border-white/20 hover:-translate-y-1 transition-all duration-500 group">
+            <article key={s.num} className="reveal glass-card rounded-3xl p-7 hover:border-border hover:-translate-y-1 transition-all duration-500 group">
               <div className="flex items-start justify-between mb-6">
-                <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <div className="w-11 h-11 rounded-2xl bg-muted border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <s.icon className="w-5 h-5" />
                 </div>
                 <span className="text-xs text-muted-foreground font-medium">{s.num}</span>
@@ -224,6 +225,7 @@ function HomePage() {
             </article>
           ))}
         </div>
+
       </section>
 
       {/* PRODUCT SHOWCASE */}
@@ -233,12 +235,13 @@ function HomePage() {
           { to: "/cctv-camera", icon: Camera, title: "CCTV Security", desc: "Bullet, Dome, PTZ and IP cameras (2MP–8MP) — installed end to end.", bg: "var(--gradient-security)" },
           { to: "/plumbing", icon: Pipette, title: "Plumbing & Geyser", desc: "Installation, repair, leakage fixes and bathroom fittings.", bg: "var(--gradient-hero)" },
         ].map((c) => (
-          <Link key={c.to} to={c.to} className="reveal group relative overflow-hidden rounded-3xl p-8 min-h-[360px] flex flex-col justify-end border border-white/10 hover:border-white/20 transition" style={{ background: c.bg }}>
+          <Link key={c.to} to={c.to} className="reveal group relative overflow-hidden rounded-3xl p-8 min-h-[360px] flex flex-col justify-end border border-border hover:border-border transition" style={{ background: c.bg }}>
             <div className="absolute inset-0 grid-bg opacity-40" />
-            <c.icon className="absolute top-7 right-7 w-24 h-24 text-white/10 group-hover:scale-110 group-hover:text-white/15 transition-transform duration-700" />
+            <c.icon className="absolute top-7 right-7 w-24 h-24 text-foreground/10 group-hover:scale-110 group-hover:text-foreground/15 transition-transform duration-700" />
             <div className="relative">
+
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{c.title}</h3>
-              <p className="mt-3 text-foreground/60 text-[14px] max-w-xs">{c.desc}</p>
+              <p className="mt-3 text-muted-foreground text-[14px] max-w-xs">{c.desc}</p>
               <div className="mt-6 inline-flex items-center gap-1.5 text-primary text-sm font-medium group-hover:gap-2.5 transition-all">
                 Explore <ArrowRight className="w-4 h-4" />
               </div>
@@ -255,13 +258,14 @@ function HomePage() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {why.map((w) => (
-            <div key={w.title} className="reveal glass-card rounded-3xl p-7 text-center hover:border-white/20 transition">
+            <div key={w.title} className="reveal glass-card rounded-3xl p-7 text-center hover:border-border transition">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 mx-auto flex items-center justify-center text-primary mb-5">
                 <w.icon className="w-5 h-5" />
               </div>
               <h3 className="font-semibold tracking-tight">{w.title}</h3>
-              <p className="text-[13px] text-foreground/60 mt-2 leading-relaxed">{w.desc}</p>
+              <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed">{w.desc}</p>
             </div>
+
           ))}
         </div>
       </section>
@@ -277,10 +281,11 @@ function HomePage() {
             <div key={s.n} className="reveal glass-card rounded-3xl p-8 relative">
               <div className="text-[11px] uppercase tracking-[0.18em] text-primary font-medium">Step {s.n}</div>
               <h3 className="font-semibold text-xl mt-3 tracking-tight">{s.title}</h3>
-              <p className="text-foreground/60 mt-2 text-[14px]">{s.desc}</p>
+              <p className="text-muted-foreground mt-2 text-[14px]">{s.desc}</p>
               {i < steps.length - 1 && (
-                <ArrowRight className="hidden md:block absolute -right-3 top-1/2 w-5 h-5 text-white/15" />
+                <ArrowRight className="hidden md:block absolute -right-3 top-1/2 w-5 h-5 text-foreground/15" />
               )}
+
             </div>
           ))}
         </div>
@@ -290,7 +295,7 @@ function HomePage() {
       </section>
 
       {/* BRANDS */}
-      <section className="py-10 md:py-14 border-y border-white/5 bg-[oklch(0.11_0_0)] overflow-hidden">
+      <section className="py-10 md:py-14 border-y border-border bg-muted overflow-hidden">
         <div className="max-w-6xl mx-auto px-5 mb-6">
           <div className="text-center">
             <div className="section-eyebrow mb-3">Brands we work with</div>
@@ -300,13 +305,14 @@ function HomePage() {
         <div className="relative">
           <div className="flex gap-6 animate-marquee whitespace-nowrap">
             {[...brands, ...brands].map((b, i) => (
-              <div key={i} className="px-7 py-3.5 rounded-full border border-white/10 bg-white/[0.02] text-[14px] font-medium text-foreground/70 shrink-0">
+              <div key={i} className="px-7 py-3.5 rounded-full border border-border bg-muted/30 text-[14px] font-medium text-muted-foreground shrink-0">
                 {b}
               </div>
             ))}
           </div>
         </div>
       </section>
+
 
       {/* TESTIMONIALS */}
       <section className="max-w-6xl mx-auto px-5 py-12 md:py-16">
@@ -321,7 +327,7 @@ function HomePage() {
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
               </div>
               <p className="text-foreground/85 text-[15px] leading-relaxed">"{r.text}"</p>
-              <div className="mt-6 pt-5 border-t border-white/5">
+              <div className="mt-6 pt-5 border-t border-border">
                 <div className="font-medium text-sm">{r.name}</div>
                 <div className="text-[12px] text-muted-foreground">{r.city}</div>
               </div>
@@ -336,7 +342,8 @@ function HomePage() {
           <div className="section-eyebrow mb-3">Frequently asked</div>
           <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Answers, <span className="text-gradient-blue">simply put</span>.</h2>
         </div>
-        <div className="divide-y divide-white/5 border-y border-white/5">
+        <div className="divide-y divide-border border-y border-border">
+
           {faqs.map((f, i) => {
             const open = openFaq === i;
             return (
@@ -348,7 +355,7 @@ function HomePage() {
               >
                 <div className="flex items-center justify-between gap-6">
                   <span className="text-[17px] font-medium tracking-tight">{f.q}</span>
-                  <span className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-foreground/70 group-hover:text-foreground transition shrink-0">
+                  <span className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 group-hover:text-foreground transition shrink-0">
                     {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </span>
                 </div>
@@ -356,8 +363,9 @@ function HomePage() {
                   className="overflow-hidden transition-all duration-500"
                   style={{ maxHeight: open ? 200 : 0, opacity: open ? 1 : 0 }}
                 >
-                  <p className="pt-3 text-foreground/65 text-[15px] leading-relaxed pr-12">{f.a}</p>
+                  <p className="pt-3 text-muted-foreground text-[15px] leading-relaxed pr-12">{f.a}</p>
                 </div>
+
               </button>
             );
           })}
@@ -366,11 +374,12 @@ function HomePage() {
 
       {/* CTA */}
       <section className="max-w-6xl mx-auto px-5 pt-8 pb-12 md:pt-10 md:pb-16">
-        <div className="relative overflow-hidden rounded-[32px] p-8 md:p-14 text-center border border-white/10" style={{ background: "var(--gradient-hero)" }}>
+        <div className="relative overflow-hidden rounded-[32px] p-8 md:p-14 text-center border border-border" style={{ background: "var(--gradient-hero)" }}>
           <div className="absolute inset-0 grid-bg opacity-40" />
           <div className="relative reveal">
             <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-gradient">Ready when you are.</h2>
-            <p className="mt-4 text-foreground/65 max-w-xl mx-auto text-lg">
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-lg">
+
               Same-day service. Genuine products. Transparent pricing.
             </p>
             <div className="flex flex-wrap gap-3 justify-center mt-7">

@@ -78,7 +78,8 @@ function ServicesPage() {
                 className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${
                   active
                     ? "bg-primary text-primary-foreground border-primary"
-                    : "border-white/10 text-foreground/70 hover:text-foreground hover:border-white/20"
+                    : "border border-border text-muted-foreground hover:text-foreground hover:border-foreground/20"
+
                 }`}
               >
                 {f.label}

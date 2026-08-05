@@ -158,7 +158,7 @@ function GuidePage() {
             { icon: ShieldCheck, t: "Longer Membrane Life", d: "Pre-filters protect the costly RO membrane." },
             { icon: Wrench, t: "Fewer Breakdowns", d: "Catches small issues before pumps fail." },
           ].map((b) => (
-            <div key={b.t} className="rounded-2xl border border-white/5 bg-card p-5">
+            <div key={b.t} className="rounded-2xl border border-border bg-card p-5">
               <b.icon className="w-5 h-5 text-primary" />
               <p className="mt-3 font-medium">{b.t}</p>
               <p className="mt-1 text-sm text-muted-foreground">{b.d}</p>
@@ -176,7 +176,7 @@ function GuidePage() {
         </p>
         <div className="mt-6 space-y-4">
           {FILTERS.map((f) => (
-            <div key={f.name} className="rounded-2xl border border-white/5 bg-card p-5">
+            <div key={f.name} className="rounded-2xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h3 className="text-lg font-semibold">{f.name}</h3>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
@@ -198,7 +198,7 @@ function GuidePage() {
         </p>
         <div className="mt-6 grid sm:grid-cols-2 gap-4">
           {BRANDS.map((b) => (
-            <div key={b.name} className="rounded-2xl border border-white/5 bg-card p-5">
+            <div key={b.name} className="rounded-2xl border border-border bg-card p-5">
               <p className="font-semibold">{b.name}</p>
               <p className="mt-1.5 text-sm text-muted-foreground">{b.note}</p>
             </div>
@@ -234,7 +234,7 @@ function GuidePage() {
 
       {/* CTA */}
       <section className="max-w-4xl mx-auto px-5 py-10">
-        <div className="rounded-3xl border border-white/5 bg-gradient-to-br from-primary/10 to-transparent p-8 md:p-10 text-center">
+        <div className="rounded-3xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-8 md:p-10 text-center">
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Due for a filter change?</h2>
           <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
             Book a same-day visit anywhere in Jaipur — we carry filters for Kent, Aquaguard, Pureit,
