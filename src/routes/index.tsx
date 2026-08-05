@@ -210,9 +210,9 @@ function HomePage() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
-            <article key={s.num} className="reveal glass-card rounded-3xl p-7 hover:border-white/20 hover:-translate-y-1 transition-all duration-500 group">
+            <article key={s.num} className="reveal glass-card rounded-3xl p-7 hover:border-border hover:-translate-y-1 transition-all duration-500 group">
               <div className="flex items-start justify-between mb-6">
-                <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <div className="w-11 h-11 rounded-2xl bg-muted border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <s.icon className="w-5 h-5" />
                 </div>
                 <span className="text-xs text-muted-foreground font-medium">{s.num}</span>
@@ -225,6 +225,7 @@ function HomePage() {
             </article>
           ))}
         </div>
+
       </section>
 
       {/* PRODUCT SHOWCASE */}
