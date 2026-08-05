@@ -192,7 +192,7 @@ function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {stats.map((s) => (
               <div key={s.label} className="glass-card rounded-2xl p-5 text-center">
-                <s.icon className="w-4 h-4 text-foreground/60 mx-auto mb-2" />
+                <s.icon className="w-4 h-4 text-muted-foreground mx-auto mb-2" />
                 <div className="text-2xl md:text-3xl font-semibold tracking-tight">{s.value}</div>
                 <div className="text-[12px] text-muted-foreground mt-1">{s.label}</div>
               </div>
