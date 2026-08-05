@@ -89,11 +89,15 @@ export function Navbar() {
                 to={l.to}
                 search={l.search as any}
                 onClick={() => setOpen(false)}
-                className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-white/5"
+                className="px-4 py-3 rounded-xl text-[15px] font-medium text-foreground/85 hover:bg-muted"
               >
                 {l.label}
               </Link>
             ))}
+            <div className="flex items-center justify-between px-4 py-3">
+              <span className="text-[15px] font-medium text-foreground/85">Appearance</span>
+              <ThemeToggle />
+            </div>
             <Link
               to="/book-service"
               onClick={() => setOpen(false)}
@@ -104,6 +108,7 @@ export function Navbar() {
           </nav>
         </div>
       )}
+
     </header>
   );
 }
