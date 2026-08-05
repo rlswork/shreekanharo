@@ -423,7 +423,7 @@ function CCTVInstallationPage() {
           {AREAS.filter((a) => a !== "Other / Outside listed areas").map((a) => (
             <span
               key={a}
-              className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-foreground/85"
+              className="px-3 py-1.5 rounded-full bg-muted border border-border text-sm text-foreground/85"
             >
               {a}
             </span>
