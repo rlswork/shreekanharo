@@ -355,7 +355,7 @@ function HomePage() {
               >
                 <div className="flex items-center justify-between gap-6">
                   <span className="text-[17px] font-medium tracking-tight">{f.q}</span>
-                  <span className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-foreground/70 group-hover:text-foreground transition shrink-0">
+                  <span className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-foreground/70 group-hover:text-foreground transition shrink-0">
                     {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </span>
                 </div>
@@ -363,8 +363,9 @@ function HomePage() {
                   className="overflow-hidden transition-all duration-500"
                   style={{ maxHeight: open ? 200 : 0, opacity: open ? 1 : 0 }}
                 >
-                  <p className="pt-3 text-foreground/65 text-[15px] leading-relaxed pr-12">{f.a}</p>
+                  <p className="pt-3 text-muted-foreground text-[15px] leading-relaxed pr-12">{f.a}</p>
                 </div>
+
               </button>
             );
           })}
