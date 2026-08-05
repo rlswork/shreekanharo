@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import logo from "@/assets/logo.jpg";
+
 
 const links = [
   { to: "/", label: "Home", search: undefined as undefined | { category: "ro" | "cctv" | "plumbing" | "all" } },
