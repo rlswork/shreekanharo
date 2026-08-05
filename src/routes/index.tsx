@@ -258,13 +258,14 @@ function HomePage() {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {why.map((w) => (
-            <div key={w.title} className="reveal glass-card rounded-3xl p-7 text-center hover:border-white/20 transition">
+            <div key={w.title} className="reveal glass-card rounded-3xl p-7 text-center hover:border-border transition">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 mx-auto flex items-center justify-center text-primary mb-5">
                 <w.icon className="w-5 h-5" />
               </div>
               <h3 className="font-semibold tracking-tight">{w.title}</h3>
-              <p className="text-[13px] text-foreground/60 mt-2 leading-relaxed">{w.desc}</p>
+              <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed">{w.desc}</p>
             </div>
+
           ))}
         </div>
       </section>
