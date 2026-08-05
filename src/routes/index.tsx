@@ -235,10 +235,11 @@ function HomePage() {
           { to: "/cctv-camera", icon: Camera, title: "CCTV Security", desc: "Bullet, Dome, PTZ and IP cameras (2MP–8MP) — installed end to end.", bg: "var(--gradient-security)" },
           { to: "/plumbing", icon: Pipette, title: "Plumbing & Geyser", desc: "Installation, repair, leakage fixes and bathroom fittings.", bg: "var(--gradient-hero)" },
         ].map((c) => (
-          <Link key={c.to} to={c.to} className="reveal group relative overflow-hidden rounded-3xl p-8 min-h-[360px] flex flex-col justify-end border border-white/10 hover:border-white/20 transition" style={{ background: c.bg }}>
+          <Link key={c.to} to={c.to} className="reveal group relative overflow-hidden rounded-3xl p-8 min-h-[360px] flex flex-col justify-end border border-border hover:border-border transition" style={{ background: c.bg }}>
             <div className="absolute inset-0 grid-bg opacity-40" />
-            <c.icon className="absolute top-7 right-7 w-24 h-24 text-white/10 group-hover:scale-110 group-hover:text-white/15 transition-transform duration-700" />
+            <c.icon className="absolute top-7 right-7 w-24 h-24 text-foreground/10 group-hover:scale-110 group-hover:text-foreground/15 transition-transform duration-700" />
             <div className="relative">
+
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{c.title}</h3>
               <p className="mt-3 text-foreground/60 text-[14px] max-w-xs">{c.desc}</p>
               <div className="mt-6 inline-flex items-center gap-1.5 text-primary text-sm font-medium group-hover:gap-2.5 transition-all">
