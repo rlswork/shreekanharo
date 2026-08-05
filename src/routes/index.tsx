@@ -241,7 +241,7 @@ function HomePage() {
             <div className="relative">
 
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{c.title}</h3>
-              <p className="mt-3 text-foreground/60 text-[14px] max-w-xs">{c.desc}</p>
+              <p className="mt-3 text-muted-foreground text-[14px] max-w-xs">{c.desc}</p>
               <div className="mt-6 inline-flex items-center gap-1.5 text-primary text-sm font-medium group-hover:gap-2.5 transition-all">
                 Explore <ArrowRight className="w-4 h-4" />
               </div>
