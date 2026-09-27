@@ -40,7 +40,9 @@ export const Route = createFileRoute("/")({
           telephone: SITE.phone,
           email: SITE.email,
           address: { "@type": "PostalAddress", streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: "IN" },
-          openingHours: "Mo-Sa 09:00-19:00",
+          url: "https://shreekanharo.lovable.app/",
+          image: "https://storage.googleapis.com/gpt-engineer-file-uploads/4yMtcQLO6MOj6nnJBsqByMlVI2t2/social-images/social-1781764475460-F46E293F-2CAE-4BA6-AB20-5B819794368E.webp",
+          openingHours: "Mo-Su 07:00-22:00",
         }),
       },
       {
