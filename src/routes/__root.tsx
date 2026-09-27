@@ -47,12 +47,6 @@ export const Route = createRootRoute({
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/4yMtcQLO6MOj6nnJBsqByMlVI2t2/social-images/social-1781764475460-F46E293F-2CAE-4BA6-AB20-5B819794368E.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/4yMtcQLO6MOj6nnJBsqByMlVI2t2/social-images/social-1781764475460-F46E293F-2CAE-4BA6-AB20-5B819794368E.webp" },
       { name: "google-site-verification", content: "bEYM7_S8z-RuBZ-JzOOUWauXLSj7EtJIAxzvtDDDnIs" },
-      { title: "Shree Kanha RO Sale and Service | RO & CCTV Jaipur" },
-      { property: "og:title", content: "Shree Kanha RO Sale and Service | RO & CCTV Jaipur" },
-      { name: "twitter:title", content: "Shree Kanha RO Sale and Service | RO & CCTV Jaipur" },
-      { name: "description", content: "RO repair, CCTV installation, plumbing & AMC services in Jaipur — fast response, genuine parts and expert support." },
-      { property: "og:description", content: "RO repair, CCTV installation, plumbing & AMC services in Jaipur — fast response, genuine parts and expert support." },
-      { name: "twitter:description", content: "RO repair, CCTV installation, plumbing & AMC services in Jaipur — fast response, genuine parts and expert support." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
