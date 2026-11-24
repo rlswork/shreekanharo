@@ -11,6 +11,7 @@ const URLS = [
   { loc: "/cctv-installation-jaipur", priority: "0.9", changefreq: "weekly" },
   { loc: "/plumbing", priority: "0.9", changefreq: "weekly" },
   { loc: "/book-service", priority: "0.8", changefreq: "monthly" },
+  { loc: "/troubleshooting", priority: "0.7", changefreq: "monthly" },
   { loc: "/ro-service-near-me-jaipur", priority: "0.9", changefreq: "weekly" },
   { loc: "/ro-maintenance-guide", priority: "0.8", changefreq: "monthly" },
   { loc: "/contact", priority: "0.8", changefreq: "monthly" },

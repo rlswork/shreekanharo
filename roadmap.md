@@ -1,3 +1,4 @@
 - [ ] Add an accessible RO/CCTV troubleshooting page and navigation entry.
 - [ ] Connect the page to a validated server-side AI recommendation and safe next steps.
 - [ ] Add route metadata and sitemap entry, then verify form behavior and the production build signal.
+- [ ] Add a clear booking link to recommendation results and preselect the recommended service.

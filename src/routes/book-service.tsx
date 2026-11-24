@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { SITE, buildWhatsAppLink } from "@/lib/site";
 
 export const Route = createFileRoute("/book-service")({
+  validateSearch: z.object({ serviceType: z.string().optional() }),
   head: () => ({
     meta: [
       { title: `Book RO or CCTV Service Online in ${SITE.city}` },
@@ -71,9 +72,20 @@ type FormData = z.infer<typeof schema>;
 
 function BookServicePage() {
   const [submitted, setSubmitted] = useState(false);
+  const { serviceType: requestedService } = Route.useSearch();
+  const initialService = SERVICE_TYPES.find((service) => service === requestedService);
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", mobile: "", email: "", city: "", address: "", brand: "", problem: "" },
+    defaultValues: {
+      name: "",
+      mobile: "",
+      email: "",
+      city: "",
+      address: "",
+      brand: "",
+      problem: "",
+      ...(initialService ? { serviceType: initialService } : {}),
+    },
   });
 
   const onSubmit = (data: FormData) => {
@@ -165,7 +177,7 @@ function BookServicePage() {
           <div className="grid md:grid-cols-2 gap-5">
             <div>
               <Label htmlFor="bs-service">Service Type *</Label>
-              <Select onValueChange={(v) => form.setValue("serviceType", v as FormData["serviceType"], { shouldValidate: true })}>
+              <Select value={form.watch("serviceType")} onValueChange={(v) => form.setValue("serviceType", v as FormData["serviceType"], { shouldValidate: true })}>
                 <SelectTrigger id="bs-service" className="mt-1.5"><SelectValue placeholder="Select service" /></SelectTrigger>
                 <SelectContent>
                   {SERVICE_TYPES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}

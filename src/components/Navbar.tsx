@@ -12,6 +12,7 @@ const links = [
   { to: "/services", label: "CCTV", search: { category: "cctv" as const } },
   { to: "/services", label: "Plumbing", search: { category: "plumbing" as const } },
   { to: "/services", label: "Services", search: { category: "all" as const } },
+  { to: "/troubleshooting", label: "Troubleshooting", search: undefined },
   { to: "/about", label: "About", search: undefined },
   { to: "/contact", label: "Contact", search: undefined },
 ] as const;
