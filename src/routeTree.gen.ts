@@ -9,73 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TroubleshootingRouteImport } from './routes/troubleshooting'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
-import { Route as RoServiceNearMeJaipurRouteImport } from './routes/ro-service-near-me-jaipur'
-import { Route as RoMaintenanceGuideRouteImport } from './routes/ro-maintenance-guide'
-import { Route as PlumbingRouteImport } from './routes/plumbing'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CctvInstallationJaipurRouteImport } from './routes/cctv-installation-jaipur'
-import { Route as CctvCameraRouteImport } from './routes/cctv-camera'
-import { Route as BookServiceRouteImport } from './routes/book-service'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookServiceRouteImport } from './routes/book-service'
+import { Route as CctvCameraRouteImport } from './routes/cctv-camera'
+import { Route as CctvInstallationJaipurRouteImport } from './routes/cctv-installation-jaipur'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PlumbingRouteImport } from './routes/plumbing'
+import { Route as RoMaintenanceGuideRouteImport } from './routes/ro-maintenance-guide'
+import { Route as RoServiceNearMeJaipurRouteImport } from './routes/ro-service-near-me-jaipur'
+import { Route as RoWaterPurifierRouteImport } from './routes/ro-water-purifier'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TroubleshootingRouteImport } from './routes/troubleshooting'
 
-const TroubleshootingRoute = TroubleshootingRouteImport.update({
-  id: '/troubleshooting',
-  path: '/troubleshooting',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoWaterPurifierRoute = RoWaterPurifierRouteImport.update({
-  id: '/ro-water-purifier',
-  path: '/ro-water-purifier',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoServiceNearMeJaipurRoute = RoServiceNearMeJaipurRouteImport.update({
-  id: '/ro-service-near-me-jaipur',
-  path: '/ro-service-near-me-jaipur',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoMaintenanceGuideRoute = RoMaintenanceGuideRouteImport.update({
-  id: '/ro-maintenance-guide',
-  path: '/ro-maintenance-guide',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlumbingRoute = PlumbingRouteImport.update({
-  id: '/plumbing',
-  path: '/plumbing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CctvInstallationJaipurRoute = CctvInstallationJaipurRouteImport.update({
-  id: '/cctv-installation-jaipur',
-  path: '/cctv-installation-jaipur',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CctvCameraRoute = CctvCameraRouteImport.update({
-  id: '/cctv-camera',
-  path: '/cctv-camera',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookServiceRoute = BookServiceRouteImport.update({
-  id: '/book-service',
-  path: '/book-service',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -83,9 +33,59 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BookServiceRoute = BookServiceRouteImport.update({
+  id: '/book-service',
+  path: '/book-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CctvCameraRoute = CctvCameraRouteImport.update({
+  id: '/cctv-camera',
+  path: '/cctv-camera',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CctvInstallationJaipurRoute = CctvInstallationJaipurRouteImport.update({
+  id: '/cctv-installation-jaipur',
+  path: '/cctv-installation-jaipur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlumbingRoute = PlumbingRouteImport.update({
+  id: '/plumbing',
+  path: '/plumbing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoMaintenanceGuideRoute = RoMaintenanceGuideRouteImport.update({
+  id: '/ro-maintenance-guide',
+  path: '/ro-maintenance-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoServiceNearMeJaipurRoute = RoServiceNearMeJaipurRouteImport.update({
+  id: '/ro-service-near-me-jaipur',
+  path: '/ro-service-near-me-jaipur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoWaterPurifierRoute = RoWaterPurifierRouteImport.update({
+  id: '/ro-water-purifier',
+  path: '/ro-water-purifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TroubleshootingRoute = TroubleshootingRouteImport.update({
+  id: '/troubleshooting',
+  path: '/troubleshooting',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -201,81 +201,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/troubleshooting': {
-      id: '/troubleshooting'
-      path: '/troubleshooting'
-      fullPath: '/troubleshooting'
-      preLoaderRoute: typeof TroubleshootingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro-water-purifier': {
-      id: '/ro-water-purifier'
-      path: '/ro-water-purifier'
-      fullPath: '/ro-water-purifier'
-      preLoaderRoute: typeof RoWaterPurifierRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro-service-near-me-jaipur': {
-      id: '/ro-service-near-me-jaipur'
-      path: '/ro-service-near-me-jaipur'
-      fullPath: '/ro-service-near-me-jaipur'
-      preLoaderRoute: typeof RoServiceNearMeJaipurRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro-maintenance-guide': {
-      id: '/ro-maintenance-guide'
-      path: '/ro-maintenance-guide'
-      fullPath: '/ro-maintenance-guide'
-      preLoaderRoute: typeof RoMaintenanceGuideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/plumbing': {
-      id: '/plumbing'
-      path: '/plumbing'
-      fullPath: '/plumbing'
-      preLoaderRoute: typeof PlumbingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cctv-installation-jaipur': {
-      id: '/cctv-installation-jaipur'
-      path: '/cctv-installation-jaipur'
-      fullPath: '/cctv-installation-jaipur'
-      preLoaderRoute: typeof CctvInstallationJaipurRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cctv-camera': {
-      id: '/cctv-camera'
-      path: '/cctv-camera'
-      fullPath: '/cctv-camera'
-      preLoaderRoute: typeof CctvCameraRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book-service': {
-      id: '/book-service'
-      path: '/book-service'
-      fullPath: '/book-service'
-      preLoaderRoute: typeof BookServiceRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -285,11 +215,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/book-service': {
+      id: '/book-service'
+      path: '/book-service'
+      fullPath: '/book-service'
+      preLoaderRoute: typeof BookServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cctv-camera': {
+      id: '/cctv-camera'
+      path: '/cctv-camera'
+      fullPath: '/cctv-camera'
+      preLoaderRoute: typeof CctvCameraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cctv-installation-jaipur': {
+      id: '/cctv-installation-jaipur'
+      path: '/cctv-installation-jaipur'
+      fullPath: '/cctv-installation-jaipur'
+      preLoaderRoute: typeof CctvInstallationJaipurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plumbing': {
+      id: '/plumbing'
+      path: '/plumbing'
+      fullPath: '/plumbing'
+      preLoaderRoute: typeof PlumbingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro-maintenance-guide': {
+      id: '/ro-maintenance-guide'
+      path: '/ro-maintenance-guide'
+      fullPath: '/ro-maintenance-guide'
+      preLoaderRoute: typeof RoMaintenanceGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro-service-near-me-jaipur': {
+      id: '/ro-service-near-me-jaipur'
+      path: '/ro-service-near-me-jaipur'
+      fullPath: '/ro-service-near-me-jaipur'
+      preLoaderRoute: typeof RoServiceNearMeJaipurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro-water-purifier': {
+      id: '/ro-water-purifier'
+      path: '/ro-water-purifier'
+      fullPath: '/ro-water-purifier'
+      preLoaderRoute: typeof RoWaterPurifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/troubleshooting': {
+      id: '/troubleshooting'
+      path: '/troubleshooting'
+      fullPath: '/troubleshooting'
+      preLoaderRoute: typeof TroubleshootingRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
