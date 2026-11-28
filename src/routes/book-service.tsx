@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -87,6 +87,11 @@ function BookServicePage() {
       ...(initialService ? { serviceType: initialService } : {}),
     },
   });
+  useEffect(() => {
+    const queryService = new URLSearchParams(window.location.search).get("serviceType");
+    const service = SERVICE_TYPES.find((option) => option === requestedService || option === queryService);
+    if (service) form.setValue("serviceType", service, { shouldValidate: true });
+  }, [form, requestedService]);
 
   const onSubmit = (data: FormData) => {
     const message =
