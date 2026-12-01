@@ -10,18 +10,24 @@ import { SITE, buildWhatsAppLink } from "@/lib/site";
 import { useReveal } from "@/hooks/use-reveal";
 import heroAsset from "@/assets/hero-split.png.asset.json";
 const heroImg = heroAsset.url;
+const googleMapsLocationQuery = `${SITE.name}, ${SITE.address}`;
+const googleMapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(googleMapsLocationQuery)}`;
+const mapsEmbedKey = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"];
+const mapsEmbedUrl = mapsEmbedKey
+  ? `https://www.google.com/maps/embed/v1/search?key=${encodeURIComponent(mapsEmbedKey)}&q=${encodeURIComponent(googleMapsLocationQuery)}&language=en&region=IN`
+  : null;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `RO Water Purifier & CCTV Camera Service in ${SITE.city}` },
-      { name: "description", content: `Expert RO water purifier and CCTV camera sales, installation, and repair in ${SITE.city}. Same-day service. Book online!` },
-      { property: "og:title", content: `RO & CCTV Service in ${SITE.city} – ${SITE.name}` },
-      { property: "og:description", content: "Sales, installation and repair for RO purifiers and CCTV cameras. 7+ years of trust." },
+      { title: `RO, CCTV & Plumbing Services in ${SITE.city} | Shree Kanha` },
+      { name: "description", content: `RO purifier repair, CCTV installation, plumbing and geyser service in ${SITE.city}. Shree Kanha serves homes and businesses daily.` },
+      { property: "og:title", content: `RO, CCTV & Plumbing Service in ${SITE.city} – ${SITE.name}` },
+      { property: "og:description", content: `Local RO water purifier, CCTV camera, plumbing and geyser service for homes and businesses across ${SITE.city}.` },
       { property: "og:url", content: "https://shreekanharo.lovable.app/" },
       { property: "og:image", content: heroImg },
       { name: "twitter:image", content: heroImg },
-      { name: "keywords", content: `RO water purifier service in ${SITE.city}, CCTV camera installation in ${SITE.city}, RO repair near me, CCTV installation cost, best RO purifier service, RO AMC plan` },
+      { name: "keywords", content: `RO water purifier service in ${SITE.city}, CCTV camera installation in ${SITE.city}, plumbing service in ${SITE.city}, geyser repair ${SITE.city}, RO repair near me, RO AMC plan` },
     ],
     links: [
       { rel: "canonical", href: "https://shreekanharo.lovable.app/" },
@@ -34,13 +40,14 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           name: SITE.name,
-          description: "RO water purifier and CCTV camera sales, installation, and repair service",
-          serviceType: ["RO Purifier Installation", "CCTV Installation", "RO Repair", "CCTV Repair", "AMC Plans"],
+          description: "RO water purifier and CCTV camera sales, installation, and repair, plus plumbing and geyser service in Jaipur.",
+          serviceType: ["RO Purifier Installation", "CCTV Installation", "RO Repair", "CCTV Repair", "Plumbing Services", "Geyser Repair", "AMC Plans"],
           areaServed: SITE.city,
           telephone: SITE.phone,
           email: SITE.email,
           address: { "@type": "PostalAddress", streetAddress: SITE.address, addressLocality: SITE.city, addressCountry: "IN" },
           url: "https://shreekanharo.lovable.app/",
+          hasMap: googleMapsSearchUrl,
           image: "https://storage.googleapis.com/gpt-engineer-file-uploads/4yMtcQLO6MOj6nnJBsqByMlVI2t2/social-images/social-1781764475460-F46E293F-2CAE-4BA6-AB20-5B819794368E.webp",
           openingHours: "Mo-Su 07:00-22:00",
         }),
@@ -371,6 +378,51 @@ function HomePage() {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* LOCAL SERVICE AREA */}
+      <section className="max-w-6xl mx-auto scroll-mt-24 px-5 py-12 md:py-16" aria-labelledby="jaipur-service-area-title">
+        <div className="mb-8 max-w-3xl reveal">
+          <div className="section-eyebrow mb-3">Serving Jaipur</div>
+          <h2 id="jaipur-service-area-title" className="text-3xl md:text-5xl font-semibold tracking-tight">
+            RO, CCTV &amp; Plumbing Services in <span className="text-gradient-blue">Jaipur</span>
+          </h2>
+        </div>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <div className="reveal space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              Shree Kanha RO Sale and Service provides local <Link to="/ro-water-purifier" className="text-primary underline underline-offset-4">RO purifier installation, repair, filter changes and AMC</Link> across Jaipur. We also help homes, shops and offices with <Link to="/cctv-camera" className="text-primary underline underline-offset-4">CCTV camera installation, repairs and maintenance</Link>.
+            </p>
+            <p>
+              For <Link to="/plumbing" className="text-primary underline underline-offset-4">plumbing and geyser service</Link>, our team handles installation, leakage repairs and bathroom fittings. We are based in {SITE.address}, open daily from 7 AM to 10 PM; same-day visits depend on availability.
+            </p>
+            <p className="text-foreground font-medium">Find Shree Kanha RO Sale and Service in Hathoj, Jaipur:</p>
+            <a href={googleMapsSearchUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-medium underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              {SITE.address} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <figure className="reveal overflow-hidden rounded-lg border border-border">
+            {mapsEmbedUrl ? (
+              <iframe
+                title="Google Maps location for Shree Kanha RO Sale and Service in Hathoj, Jaipur"
+                src={mapsEmbedUrl}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="h-72 w-full border-0 md:h-80"
+              />
+            ) : (
+              <div className="flex h-72 flex-col items-center justify-center gap-3 bg-muted px-6 text-center md:h-80">
+                <p className="text-foreground font-medium">{SITE.address}</p>
+                <a href={googleMapsSearchUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Open location in Google Maps</a>
+              </div>
+            )}
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted px-4 py-3 text-sm">
+              <span className="text-muted-foreground">Manglam City, Hathoj, Jaipur</span>
+              <a href={googleMapsSearchUrl} target="_blank" rel="noopener noreferrer" className="text-primary font-medium underline underline-offset-4">Open in Google Maps</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
