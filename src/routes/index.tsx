@@ -382,7 +382,7 @@ function HomePage() {
       </section>
 
       {/* LOCAL SERVICE AREA */}
-      <section className="max-w-6xl mx-auto scroll-mt-24 px-5 py-12 md:py-16" aria-labelledby="jaipur-service-area-title">
+      <section className="max-w-6xl mx-auto scroll-mt-48 px-5 py-12 md:py-16" aria-labelledby="jaipur-service-area-title">
         <div className="mb-8 max-w-3xl reveal">
           <div className="section-eyebrow mb-3">Serving Jaipur</div>
           <h2 id="jaipur-service-area-title" className="text-3xl md:text-5xl font-semibold tracking-tight">

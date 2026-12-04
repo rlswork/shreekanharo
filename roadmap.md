@@ -2,5 +2,5 @@
 - [x] Connect the page to a validated server-side AI recommendation and safe next steps.
 - [x] Add route metadata and sitemap entry, then verify form behavior and the production build signal.
 - [x] Add a clear booking link to recommendation results and preselect the recommended service.
-- [ ] Add a Google Maps location snippet for Manglam City, Hathoj, Jaipur on the homepage.
-- [ ] Add natural Jaipur-focused RO, CCTV, plumbing and geyser service text to the homepage and metadata.
+- [x] Add a Google Maps location snippet for Manglam City, Hathoj, Jaipur on the homepage.
+- [x] Add natural Jaipur-focused RO, CCTV, plumbing and geyser service text to the homepage and metadata.
